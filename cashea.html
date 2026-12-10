@@ -20,349 +20,193 @@
     --info: #1a3a5c;
     --pink: #7a2a4d;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: #ffffff;
-    color: var(--ink);
-    line-height: 1.55;
+    background: #ffffff; color: var(--ink); line-height: 1.55;
     padding: 44px 28px 110px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-
   .container { max-width: 1680px; margin: 0 auto; }
-
-  /* ---------- HEADER ---------- */
   header {
     display: flex; justify-content: space-between; align-items: flex-end;
     gap: 24px; flex-wrap: wrap;
     border-bottom: 1px solid var(--ink);
     padding-bottom: 22px; margin-bottom: 26px;
   }
-  header h1 {
-    font-size: 22px; font-weight: 400; letter-spacing: 0.3em;
-    text-transform: uppercase; line-height: 1.25; color: var(--ink);
-  }
-  header p {
-    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); margin-top: 10px;
-  }
-
-  /* ---------- NOTE ---------- */
+  header h1 { font-size: 22px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1.25; color: var(--ink); }
+  header p { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
   .note {
-    border-left: 2px solid var(--ink);
-    padding: 4px 0 4px 20px;
-    font-size: 12px; color: var(--ink-2);
-    margin-bottom: 34px; line-height: 1.85;
+    border-left: 2px solid var(--ink); padding: 4px 0 4px 20px;
+    font-size: 12px; color: var(--ink-2); margin-bottom: 34px; line-height: 1.85;
   }
   .note b { font-weight: 600; color: var(--ink); }
-  .note code {
-    background: #f2f2f2; padding: 1px 5px;
-    font-family: ui-monospace, Menlo, monospace; font-size: 11px;
-  }
-
-  /* ---------- UPLOAD ---------- */
+  .note code { background: #f2f2f2; padding: 1px 5px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
   .upload-row {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
-    background: var(--line); border: 1px solid var(--line);
-    margin-bottom: 34px;
+    background: var(--line); border: 1px solid var(--line); margin-bottom: 34px;
   }
   @media (max-width: 820px) { .upload-row { grid-template-columns: 1fr; } }
-
-  .upload-box {
-    background: #fff; padding: 44px 28px; text-align: center;
-    cursor: pointer; transition: background .2s;
-  }
+  .upload-box { background: #fff; padding: 44px 28px; text-align: center; cursor: pointer; transition: background .2s; }
   .upload-box:hover { background: var(--bg-soft); }
   .upload-box.dragover { background: #f0f0f0; }
   .upload-box.has-file { background: #fff; }
-  .upload-box h3 {
-    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
-    font-weight: 500; color: var(--ink); margin-bottom: 10px;
-  }
-  .upload-box.has-file h3::after {
-    content: ' ✓'; color: var(--ok); font-size: 12px; letter-spacing: 0;
-  }
+  .upload-box h3 { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+  .upload-box.has-file h3::after { content: ' ✓'; color: var(--ok); font-size: 12px; letter-spacing: 0; }
   .upload-box .hint { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
   .upload-box input[type=file] { display: none; }
-  .file-list {
-    margin-top: 16px; font-size: 11px; color: var(--ink-2);
-    text-align: left; max-width: 420px; margin-left: auto; margin-right: auto;
-  }
-  .file-list div {
-    padding: 5px 0; border-top: 1px solid var(--line);
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-
-  /* ---------- CONTROLS ---------- */
+  .file-list { margin-top: 16px; font-size: 11px; color: var(--ink-2); text-align: left; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .file-list div { padding: 5px 0; border-top: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .controls {
     display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
-    padding: 0 0 26px; margin-bottom: 26px;
-    border-bottom: 1px solid var(--line);
+    padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line);
   }
-  .controls label {
-    font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--muted); display: flex; align-items: center; gap: 10px;
-  }
+  .controls label { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
   .controls input[type=number], .controls select {
     font-family: inherit; font-size: 11px; letter-spacing: .04em;
     padding: 10px 12px; border: 1px solid var(--line);
-    border-radius: 0; background: #fff; color: var(--ink);
-    outline: none; transition: border-color .2s;
+    border-radius: 0; background: #fff; color: var(--ink); outline: none; transition: border-color .2s;
   }
   .controls input[type=number] { width: 104px; }
   .controls select { width: 210px; }
-  .controls input[type=number]:focus,
-  .controls select:focus { border-color: var(--ink); }
-
-  /* ---------- BUTTONS ---------- */
+  .controls input[type=number]:focus, .controls select:focus { border-color: var(--ink); }
   button { font-family: inherit; cursor: pointer; border-radius: 0; }
-
   .btn-primary, .btn-secondary, .btn-success {
     padding: 13px 24px; font-size: 10px; letter-spacing: 0.16em;
-    text-transform: uppercase; font-weight: 500;
-    border: 1px solid var(--ink);
+    text-transform: uppercase; font-weight: 500; border: 1px solid var(--ink);
     transition: background .2s, color .2s, border-color .2s, opacity .2s;
   }
   .btn-primary, .btn-success { background: var(--ink); color: #fff; }
-  .btn-primary:hover:not(:disabled),
-  .btn-success:hover:not(:disabled) { background: #fff; color: var(--ink); }
+  .btn-primary:hover:not(:disabled), .btn-success:hover:not(:disabled) { background: #fff; color: var(--ink); }
   .btn-secondary { background: #fff; color: var(--ink); }
   .btn-secondary:hover:not(:disabled) { background: var(--ink); color: #fff; }
-
-  .btn-primary:disabled, .btn-secondary:disabled, .btn-success:disabled {
-    background: #fff; color: #c8c8c8; border-color: var(--line); cursor: not-allowed;
-  }
-
-  .btn-danger {
-    padding: 10px 18px; font-size: 10px; letter-spacing: .14em;
-    text-transform: uppercase; font-weight: 500;
-    background: #fff; color: var(--ink); border: 1px solid var(--ink);
-  }
+  .btn-primary:disabled, .btn-secondary:disabled, .btn-success:disabled { background: #fff; color: #c8c8c8; border-color: var(--line); cursor: not-allowed; }
+  .btn-danger { padding: 10px 18px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; background: #fff; color: var(--ink); border: 1px solid var(--ink); }
   .btn-danger:hover { background: var(--ink); color: #fff; }
-
-  .btn-mini {
-    background: #fff; border: 1px solid var(--line); color: var(--ink);
-    padding: 5px 9px; font-size: 11px; line-height: 1;
-    margin: 0 2px; transition: all .15s;
-  }
-  .btn-mini:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-
-  /* ---------- DETECT ---------- */
-  .detect-info {
-    border-left: 2px solid var(--ink); padding: 12px 0 12px 20px;
-    font-size: 12px; color: var(--ink-2); margin-bottom: 28px; display: none;
-  }
+  .detect-info { border-left: 2px solid var(--ink); padding: 12px 0 12px 20px; font-size: 12px; color: var(--ink-2); margin-bottom: 28px; display: none; }
   .detect-info b { color: var(--ink); font-weight: 600; }
-
-  /* ---------- SUMMARY ---------- */
-  .summary {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px; background: var(--line); border: 1px solid var(--line);
-    margin-bottom: 34px;
-  }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 34px; }
   .stat { background: #fff; padding: 26px 16px; text-align: center; }
-  .stat .num {
-    font-size: 22px; font-weight: 300; letter-spacing: -0.01em;
-    line-height: 1.2; word-break: break-word;
-  }
-  .stat .lbl {
-    font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--muted); margin-top: 10px;
-  }
-  .stat.ok .num { color: var(--ok); }
-  .stat.warn .num { color: var(--warn); }
-  .stat.err .num { color: var(--err); }
-  .stat.info .num { color: var(--info); }
-  .stat.pink .num { color: var(--pink); }
-  .stat.darkred { background: var(--ink); }
-  .stat.darkred .num { color: #fff; }
-  .stat.darkred .lbl { color: #9a9a9a; }
-
-  /* ---------- MONTH FILTER ---------- */
-  .month-filter {
-    display: none; align-items: center; gap: 16px; flex-wrap: wrap;
-    padding: 18px 0; border-bottom: 1px solid var(--line); margin-bottom: 0;
-  }
+  .stat .num { font-size: 22px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.2; word-break: break-word; }
+  .stat .lbl { font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .stat.ok .num { color: var(--ok); } .stat.warn .num { color: var(--warn); }
+  .stat.err .num { color: var(--err); } .stat.info .num { color: var(--info); }
+  .stat.pink .num { color: var(--pink); } .stat.darkred { background: var(--ink); }
+  .stat.darkred .num { color: #fff; } .stat.darkred .lbl { color: #9a9a9a; }
+  .month-filter { display: none; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); margin-bottom: 0; }
   .month-filter.show { display: flex; }
-  .month-filter .lbl {
-    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); font-weight: 500;
-  }
+  .month-filter .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .month-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .month-chip {
-    border: 1px solid var(--line); background: #fff; color: var(--muted);
-    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-    font-weight: 500; padding: 9px 18px; transition: all .18s;
-  }
+  .month-chip { border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; padding: 9px 18px; transition: all .18s; }
   .month-chip:hover { border-color: var(--ink); color: var(--ink); }
   .month-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
   .month-chip .mc-count { margin-left: 8px; opacity: .55; font-size: 8.5px; }
+  /* ---------- STATUS FILTER ---------- */
+  .status-filter {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .status-filter .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .status-chip {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; padding: 7px 14px; transition: all .18s;
+  }
+  .status-chip:hover { border-color: var(--ink); color: var(--ink); }
+  .status-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .status-chip .sc-count { margin-left: 7px; opacity: .6; font-size: 8px; }
+  .status-chip.chip-err.active { background: var(--err); border-color: var(--err); }
+  .status-chip.chip-warn.active { background: var(--warn); border-color: var(--warn); }
+  .status-chip.chip-pink.active { background: var(--pink); border-color: var(--pink); }
+  .status-chip.chip-ok.active { background: var(--ok); border-color: var(--ok); }
+  .status-chip.chip-info.active { background: var(--info); border-color: var(--info); }
 
-  /* ---------- ACTION TOOLBAR ---------- */
-  .action-toolbar {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 0;
-  }
-  .action-toolbar .lbl {
-    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); font-weight: 500;
-  }
-  .sel-count {
-    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #fff; background: var(--ink); padding: 7px 16px;
-    font-weight: 500; min-width: 128px; text-align: center;
-  }
+  .action-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+  .action-toolbar .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .sel-count { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: var(--ink); padding: 7px 16px; font-weight: 500; min-width: 128px; text-align: center; }
   .sel-count.zero { background: #fff; color: var(--muted); border: 1px solid var(--line); }
   .divider { width: 1px; height: 26px; background: var(--line); margin: 0 6px; }
   .spacer { flex: 1; }
-
-  /* ---------- SEARCH BAR ---------- */
-  .search-bar {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 16px 0; border-bottom: 1px solid var(--line);
-  }
-  .search-bar input {
-    font-family: inherit; font-size: 12px; letter-spacing: .03em;
-    padding: 10px 14px; border: 1px solid var(--line);
-    background: #fff; color: var(--ink); outline: none;
-    min-width: 280px; flex: 1; max-width: 420px;
-  }
+  .search-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .search-bar input { font-family: inherit; font-size: 12px; letter-spacing: .03em; padding: 10px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); outline: none; min-width: 280px; flex: 1; max-width: 420px; }
   .search-bar input:focus { border-color: var(--ink); }
-  .search-bar .lbl {
-    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); font-weight: 500; white-space: nowrap;
-  }
-  .search-clear {
-    background: #fff; border: 1px solid var(--line); color: var(--muted);
-    padding: 9px 16px; font-size: 9px; letter-spacing: .14em;
-    text-transform: uppercase; transition: all .15s;
-  }
+  .search-bar .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .search-clear { background: #fff; border: 1px solid var(--line); color: var(--muted); padding: 9px 16px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; transition: all .15s; }
   .search-clear:hover { border-color: var(--ink); color: var(--ink); }
-
-  /* ---------- TABS ---------- */
   .tabs { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-  .tab {
-    background: transparent; border: none; border-bottom: 2px solid transparent;
-    padding: 16px 22px 14px; margin-bottom: -1px;
-    font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--muted); font-weight: 500; transition: color .18s, border-color .18s;
-  }
+  .tab { background: transparent; border: none; border-bottom: 2px solid transparent; padding: 16px 22px 14px; margin-bottom: -1px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 500; transition: color .18s, border-color .18s; }
   .tab:hover:not(:disabled) { color: var(--ink); background: transparent; }
   .tab.active { color: var(--ink); border-bottom-color: var(--ink); }
-  .tab .badge {
-    display: inline-block; background: var(--ink); color: #fff;
-    font-size: 8px; letter-spacing: .06em; padding: 2px 7px;
-    margin-left: 8px; vertical-align: middle; min-width: 18px;
-  }
-  .tab .badge.darkred, .tab .badge.pink, .tab .badge.orange { background: var(--ink); }
-
-  /* ---------- PANELS ---------- */
-  .tab-panel {
-    background: #fff; padding: 4px 0 0;
-    border: 1px solid var(--line); border-top: none;
-    min-height: 200px; overflow-x: auto;
-  }
+  .tab .badge { display: inline-block; background: var(--ink); color: #fff; font-size: 8px; letter-spacing: .06em; padding: 2px 7px; margin-left: 8px; vertical-align: middle; min-width: 18px; }
+  .tab-panel { background: #fff; padding: 4px 0 0; border: 1px solid var(--line); border-top: none; min-height: 200px; overflow-x: auto; }
   .tab-panel.hidden { display: none; }
-
-  /* ---------- TABLES ---------- */
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td {
-    padding: 12px 11px; text-align: left;
-    border-bottom: 1px solid var(--line); white-space: nowrap;
-  }
-  th {
-    background: #fff; font-weight: 500; color: var(--muted);
-    position: sticky; top: 0; z-index: 1;
-    font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    border-bottom: 1px solid var(--ink);
-  }
+  th, td { padding: 12px 11px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { background: #fff; font-weight: 500; color: var(--muted); position: sticky; top: 0; z-index: 1; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--ink); }
   tr:hover td { background: var(--bg-soft); }
   tr.row-selected td { background: #f5f5f5 !important; }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
   td.mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
   td.chk { width: 36px; text-align: center; padding: 8px; }
-  td.chk input[type=checkbox] {
-    width: 14px; height: 14px; cursor: pointer; accent-color: #111; border-radius: 0;
-  }
+  td.chk input[type=checkbox] { width: 14px; height: 14px; cursor: pointer; accent-color: #111; }
   th.chk { width: 36px; text-align: center; padding: 8px; }
-  th.chk input[type=checkbox] {
-    width: 14px; height: 14px; cursor: pointer; accent-color: #111; border-radius: 0;
-  }
-
-  .month-tag {
-    display: inline-block; padding: 3px 9px;
-    font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase;
-    font-weight: 500; color: var(--ink-2); border: 1px solid var(--line);
-  }
-
-  /* ---------- TAGS ---------- */
-  .tag {
-    display: inline-block; padding: 4px 9px; border: 1px solid;
-    font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase;
-    font-weight: 500; line-height: 1.3;
-  }
-  .tag-ok      { color: var(--ok);    border-color: rgba(31,81,56,.35); }
-  .tag-warn    { color: var(--warn);  border-color: rgba(138,106,26,.35); }
-  .tag-err     { color: var(--err);   border-color: rgba(139,26,26,.35); }
-  .tag-info    { color: var(--info);  border-color: rgba(26,58,92,.35); }
-  .tag-dup     { color: var(--pink);  border-color: rgba(122,42,77,.35); }
+  th.chk input[type=checkbox] { width: 14px; height: 14px; cursor: pointer; accent-color: #111; }
+  .month-tag { display: inline-block; padding: 3px 9px; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--ink-2); border: 1px solid var(--line); }
+  .tag { display: inline-block; padding: 4px 9px; border: 1px solid; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; line-height: 1.3; }
+  .tag-ok { color: var(--ok); border-color: rgba(31,81,56,.35); }
+  .tag-warn { color: var(--warn); border-color: rgba(138,106,26,.35); }
+  .tag-err { color: var(--err); border-color: rgba(139,26,26,.35); }
+  .tag-info { color: var(--info); border-color: rgba(26,58,92,.35); }
+  .tag-dup { color: var(--pink); border-color: rgba(122,42,77,.35); }
   .tag-missing { color: #fff; background: var(--ink); border-color: var(--ink); }
-  .tag-multi   { color: var(--info);  border-color: rgba(26,58,92,.35); }
-  .tag-exact   { color: var(--ok);    border-color: rgba(31,81,56,.35); }
-  .tag-suffix  { color: var(--warn);  border-color: rgba(138,106,26,.35); }
-  .tag-none    { color: var(--err);   border-color: rgba(139,26,26,.35); }
-  .tag-date    { color: var(--pink);  border-color: rgba(122,42,77,.35); }
-
-  .empty {
-    text-align: center; padding: 70px 20px; color: var(--muted);
-    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
-  }
+  .tag-multi { color: var(--info); border-color: rgba(26,58,92,.35); }
+  .tag-exact { color: var(--ok); border-color: rgba(31,81,56,.35); }
+  .tag-suffix { color: var(--warn); border-color: rgba(138,106,26,.35); }
+  .tag-none { color: var(--err); border-color: rgba(139,26,26,.35); }
+  .tag-date { color: var(--pink); border-color: rgba(122,42,77,.35); }
+  .empty { text-align: center; padding: 70px 20px; color: var(--muted); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
   .sub-row { background: var(--bg-soft) !important; }
   .sub-row td { padding: 8px 11px 8px 30px; font-size: 11px; color: var(--ink-2); }
-
   .bs { color: var(--ink); font-weight: 500; }
   .usd { color: var(--muted); font-size: 10.5px; }
   .note-col { font-size: 11px; color: var(--ink-2); max-width: 280px; white-space: normal; }
   .cuotas-cell { font-size: 11px; color: var(--ink); }
 
-  /* ---------- TOAST ---------- */
-  .toast {
-    position: fixed; bottom: 34px; left: 50%;
-    transform: translateX(-50%) translateY(16px);
-    background: var(--ink); color: #fff;
-    padding: 14px 28px; font-size: 10px; letter-spacing: .14em;
-    text-transform: uppercase; opacity: 0; transition: all .28s;
-    z-index: 10000; pointer-events: none; font-weight: 500;
-    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  /* ---------- CUOTA DETAIL (per-installment breakdown) ---------- */
+  .expand-toggle {
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    width: 22px; height: 22px; font-size: 12px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all .15s; cursor: pointer;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .toast-success { background: var(--ink); }
-  .toast-error { background: var(--err); }
+  .expand-toggle:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cuota-detail-table { width: 100%; border-collapse: collapse; font-size: 11px; margin: 4px 0 8px; }
+  .cuota-detail-table th { background: #f7f7f7; font-size: 8px; letter-spacing: .12em; padding: 7px 9px; border-bottom: 1px solid var(--line); color: var(--muted); position: static; }
+  .cuota-detail-table td { padding: 7px 9px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+  .cuota-detail-table tr:last-child td { border-bottom: none; }
+  .cuota-detail-table .cuota-unpaid td { background: #fdf3f3; }
+  .cuota-detail-table .cuota-partial td { background: #fdfaef; }
+  .cuota-detail-table .cuota-paid td { background: #f3f9f5; }
+  .cuota-detail-wrap {
+    background: #fff; border: 1px solid var(--line); border-top: none;
+    padding: 10px 14px 12px; margin: 0;
+  }
+  .cuota-detail-wrap .cd-head {
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500; margin-bottom: 8px;
+  }
+  .cuota-detail-wrap .cd-head b { color: var(--ink); font-weight: 600; }
 
-  /* ---------- FLOAT BAR ---------- */
-  .float-selbar {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: var(--ink); color: #fff;
-    padding: 14px 16px 14px 26px; display: none; align-items: center; gap: 14px;
-    z-index: 999; box-shadow: 0 14px 44px rgba(0,0,0,.22);
-    font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
-  }
+  .toast { position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 14px 28px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: all .28s; z-index: 10000; pointer-events: none; font-weight: 500; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-success { background: var(--ink); } .toast-error { background: var(--err); }
+  .float-selbar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 14px 16px 14px 26px; display: none; align-items: center; gap: 14px; z-index: 999; box-shadow: 0 14px 44px rgba(0,0,0,.22); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; }
   .float-selbar.show { display: flex; }
   .float-selbar .cnt { font-weight: 700; color: #fff; }
-  .float-selbar button {
-    background: transparent; color: #fff; border: 1px solid #fff;
-    padding: 10px 18px; font-size: 9px; letter-spacing: .14em;
-    text-transform: uppercase; font-weight: 500; transition: all .18s;
-  }
+  .float-selbar button { background: transparent; color: #fff; border: 1px solid #fff; padding: 10px 18px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; transition: all .18s; }
   .float-selbar button:hover { background: #fff; color: var(--ink); }
   .float-selbar .btn-danger { border-color: #6a6a6a; color: #b9b9b9; padding: 10px 14px; }
   .float-selbar .btn-danger:hover { background: #fff; color: var(--ink); border-color: #fff; }
-
-  /* ---------- SCROLLBAR (subtle) ---------- */
   .tab-panel::-webkit-scrollbar { height: 8px; }
   .tab-panel::-webkit-scrollbar-track { background: #fff; }
   .tab-panel::-webkit-scrollbar-thumb { background: #dcdcdc; }
@@ -384,13 +228,13 @@
 
   <div class="note">
     <b>核心逻辑：</b>
-    ① 以 <code>Orden</code>（订单号）为分析单位；
+    ① 以 <code>Orden</code>（订单号）为分析单位，<b>逐期（cuota）展开对比</b>；
     ② 客人一次付清多个期且合计与银行到账相符 → 正常，不报错；
     ③ <b>差额 ≤ 500 Bs 视为正常</b>，不标记为差钱；
     ④ 检测重点：<b>Cashea 显示已付，但银行无入账</b> → ❌ NO RECIBIDO（不受 500 Bs 阈值影响）；
-    ⑤ 匹配参考号时同时尝试完整串与去零串，避免短参考号（如 <code>047329</code>）漏匹配；
-    ⑥ 支持按月筛选、多选生成西班牙语邮件、对比图片与 PDF 报表；
-    ⑦ <b>新增：</b>搜索过滤、显示 <code>Nro de Factura</code>、识别 Cashea 与 Banesco 日期不同但参考号相同的流水。
+    ⑤ 匹配参考号时同时尝试完整串与去零串，避免短参考号漏匹配；
+    ⑥ 支持按月筛选、<b>按状态筛选</b>、搜索、多选生成西班牙语邮件、对比图片与 PDF 报表；
+    ⑦ <b>新增：</b>每个 Orden 可展开，逐期显示 Cashea 金额、已匹配金额、未收金额、状态。
   </div>
 
   <div class="upload-row">
@@ -434,6 +278,11 @@
       <div class="month-chips" id="monthChips"></div>
     </div>
 
+    <div class="status-filter" id="statusFilter">
+      <span class="lbl">Filtrar por estado</span>
+      <div id="statusChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+
     <div class="action-toolbar">
       <span class="lbl">Selección</span>
       <button class="btn-secondary" id="selectAllBtn">Seleccionar todo</button>
@@ -451,7 +300,7 @@
 
     <div class="search-bar">
       <span class="lbl">🔍 Buscar</span>
-      <input type="text" id="searchInput" placeholder="Referencia, factura, orden, monto, fecha, nota…" autocomplete="off">
+      <input type="text" id="searchInput" placeholder="Referencia, factura, orden, monto, fecha, cuota, nota…" autocomplete="off">
       <button class="search-clear" id="searchClearBtn">Limpiar búsqueda</button>
     </div>
 
@@ -487,6 +336,16 @@
    ============================================================ */
 const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
+const STATUS_FILTERS = [
+  { key: 'missing', label: 'Missing',  cls: 'chip-err',  test: r => r.kind === 'missing' },
+  { key: 'short',   label: 'Falta',    cls: 'chip-err',  test: r => r.kind === 'short' },
+  { key: 'extra',   label: 'Extra',    cls: 'chip-warn', test: r => r.kind === 'extra' },
+  { key: 'dup',     label: 'Dup',      cls: 'chip-pink', test: r => r.kind === 'dup' },
+  { key: 'warn',    label: 'Estado',   cls: 'chip-warn', test: r => r.kind === 'warn' },
+  { key: 'date',    label: 'Fecha ≠',  cls: 'chip-pink', test: r => r.dateMismatch },
+  { key: 'ok',      label: 'OK',       cls: 'chip-ok',   test: r => r.status === 'ok' && r.kind !== 'dup' }
+];
+
 const state = {
   cashea: [],
   banesco: [],
@@ -497,6 +356,8 @@ const state = {
   renderCache: {},
   selected: new Set(),
   activeMonths: new Set(),
+  activeStatus: new Set(),          // 状态筛选（空 = 全部）
+  expanded: new Set(),              // 已展开的 ordenKey
   currentTab: 'missing',
   generatingImage: false,
   searchTerm: ''
@@ -522,7 +383,6 @@ function toNum(v) {
   const n = parseFloat(s);
   return isNaN(n) ? NaN : n;
 }
-
 function fmtDate(v) {
   if (v === null || v === undefined || v === '') return '';
   if (v instanceof Date && !isNaN(v)) {
@@ -542,28 +402,18 @@ function fmtDate(v) {
   }
   return s;
 }
-
 function getMonthKey(fecha) {
   const m = String(fecha || '').match(/^(\d{4})-(\d{2})/);
   return m ? `${m[1]}-${m[2]}` : '';
 }
-
 function fmtMonthLabel(key) {
   if (!key) return '';
   const [y, m] = key.split('-');
   const idx = parseInt(m,10)-1;
   return idx >= 0 && idx <= 11 ? `${MONTHS_ES[idx]} ${y}` : key;
 }
-
-function digitsOnly(x) {
-  if (x === null || x === undefined) return '';
-  return String(x).replace(/\D/g, '');
-}
-
-function normalizeRef(x) {
-  return digitsOnly(x).replace(/^0+/, '');
-}
-
+function digitsOnly(x) { return x === null || x === undefined ? '' : String(x).replace(/\D/g, ''); }
+function normalizeRef(x) { return digitsOnly(x).replace(/^0+/, ''); }
 function refsMatch(a, b) {
   if (!a || !b) return false;
   if (a === b) return true;
@@ -572,7 +422,6 @@ function refsMatch(a, b) {
   if (short.length < 4) return false;
   return long.endsWith(short);
 }
-
 function findHeaderRow(rows) {
   for (let i = 0; i < Math.min(rows.length, 30); i++) {
     const r = rows[i];
@@ -584,7 +433,6 @@ function findHeaderRow(rows) {
   }
   return -1;
 }
-
 function buildColMap(headerRow) {
   const map = {};
   headerRow.forEach((c, i) => {
@@ -593,47 +441,24 @@ function buildColMap(headerRow) {
   });
   return map;
 }
-
 function findCol(map, ...patterns) {
-  for (const p of patterns) {
-    for (const [i, s] of Object.entries(map)) {
-      if (s === p) return Number(i);
-    }
-  }
-  for (const p of patterns) {
-    for (const [i, s] of Object.entries(map)) {
-      if (s.includes(p)) return Number(i);
-    }
-  }
+  for (const p of patterns) for (const [i, s] of Object.entries(map)) if (s === p) return Number(i);
+  for (const p of patterns) for (const [i, s] of Object.entries(map)) if (s.includes(p)) return Number(i);
   return -1;
 }
-
 function median(arr) {
   if (!arr.length) return 0;
   const s = [...arr].sort((a,b) => a-b);
   const mid = Math.floor(s.length/2);
   return s.length % 2 ? s[mid] : (s[mid-1]+s[mid])/2;
 }
-
 function fmtBs(n) {
   if (isNaN(n)) return '';
   try { return n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   catch (e) { return n.toFixed(2); }
 }
-function fmtUsd(n) { return isNaN(n) ? '' : n.toFixed(4); }
-function escapeHtml(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-function escapeAttr(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-function dateStamp() {
-  const d = new Date();
-  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
-}
-
+function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escapeAttr(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function showToast(msg, type = 'info') {
   const el = document.createElement('div');
   el.className = 'toast toast-' + type;
@@ -644,7 +469,7 @@ function showToast(msg, type = 'info') {
 }
 
 /* ============================================================
-   解析
+   解析（保留原有逻辑，含发票号）
    ============================================================ */
 function parseWorkbook(workbook, fileName, type) {
   let count = 0;
@@ -667,7 +492,6 @@ function parseWorkbook(workbook, fileName, type) {
       const cuotaCol = findCol(map, 'cuota pagada', 'nro cuota', 'cuota');
       const ordenCol = findCol(map, 'orden');
       const asigCol  = findCol(map, 'monto asignado', 'asignado');
-      // ★ 新增发票号列
       const facturaCol = findCol(map, 'factura', 'nro factura', 'nro de factura', 'numero factura', 'número factura', 'n factura');
       if (refCol < 0 || debCol < 0) continue;
 
@@ -682,8 +506,7 @@ function parseWorkbook(workbook, fileName, type) {
           file: fileName, sheet: sheetName, rowNum: i + 1,
           fecha: fmtDate(dateCol >= 0 ? r[dateCol] : null),
           referencia: String(refRaw).trim(),
-          refDigits: refDigits,
-          refStd: refStd,
+          refDigits, refStd,
           debito: toNum(r[debCol]),
           usd: usdCol >= 0 ? toNum(r[usdCol]) : NaN,
           status: statCol >= 0 ? String(r[statCol] ?? '').trim() : '',
@@ -715,11 +538,9 @@ function parseWorkbook(workbook, fileName, type) {
           file: fileName, sheet: sheetName, rowNum: i + 1,
           fecha: fmtDate(dateCol >= 0 ? r[dateCol] : null),
           referencia: String(refRaw ?? '').trim(),
-          refDigits: refDigits,
-          refStd: refStd,
+          refDigits, refStd,
           descripcion: descCol >= 0 ? String(r[descCol] ?? '').trim() : '',
-          monto: monto,
-          balance: balCol >= 0 ? toNum(r[balCol]) : NaN
+          monto, balance: balCol >= 0 ? toNum(r[balCol]) : NaN
         });
         count++;
       }
@@ -751,9 +572,7 @@ function renderFileLists() {
     const box = document.getElementById(type === 'cashea' ? 'boxCashea' : 'boxBanesco');
     const list = document.getElementById(type === 'cashea' ? 'listCashea' : 'listBanesco');
     const totalRows = type === 'cashea' ? state.cashea.length : state.banesco.length;
-    list.innerHTML = state.files[type]
-      .map(f => `<div>${escapeHtml(f.name)} <span style="color:#8a8a8a">— ${f.rows} filas</span></div>`)
-      .join('');
+    list.innerHTML = state.files[type].map(f => `<div>${escapeHtml(f.name)} <span style="color:#8a8a8a">— ${f.rows} filas</span></div>`).join('');
     box.classList.toggle('has-file', totalRows > 0);
   });
 }
@@ -764,18 +583,13 @@ function detectScale() {
   const cPos = state.cashea.map(c => Math.abs(c.debito)).filter(x => x > 0 && isFinite(x));
   const bPos = state.banesco.map(b => Math.abs(b.monto)).filter(x => x > 0 && isFinite(x));
   if (!cPos.length || !bPos.length) { info.style.display = 'none'; return; }
-  const cMed = median(cPos);
-  const bMed = median(bPos);
+  const cMed = median(cPos), bMed = median(bPos);
   if (bMed === 0) { info.style.display = 'none'; return; }
   const ratio = cMed / bMed;
   let detected, text;
-  if (ratio > 300 && ratio < 3000) {
-    detected = 1000; text = `Se detectó que los montos de Banesco son ≈ 1/1000 de Cashea. Ajustado a <b>×1000</b>.`;
-  } else if (ratio > 0.3 && ratio < 3) {
-    detected = 1; text = `Los montos de Banesco ya están en la misma escala. Ajustado a <b>×1</b>.`;
-  } else {
-    detected = 1000; text = `Proporción inusual (${ratio.toFixed(2)}). Se usa <b>×1000</b> por defecto.`;
-  }
+  if (ratio > 300 && ratio < 3000) { detected = 1000; text = `Se detectó que los montos de Banesco son ≈ 1/1000 de Cashea. Ajustado a <b>×1000</b>.`; }
+  else if (ratio > 0.3 && ratio < 3) { detected = 1; text = `Los montos de Banesco ya están en la misma escala. Ajustado a <b>×1</b>.`; }
+  else { detected = 1000; text = `Proporción inusual (${ratio.toFixed(2)}). Se usa <b>×1000</b> por defecto.`; }
   document.getElementById('scaleSel').value = String(detected);
   state.scale = detected;
   info.style.display = 'block';
@@ -785,12 +599,11 @@ function detectScale() {
 function updateCompareButton() {
   const btn = document.getElementById('compareBtn');
   btn.disabled = !(state.cashea.length > 0 && state.banesco.length > 0);
-  document.getElementById('statusText').textContent =
-    `Cashea: ${state.cashea.length} filas · Banesco: ${state.banesco.length} filas`;
+  document.getElementById('statusText').textContent = `Cashea: ${state.cashea.length} filas · Banesco: ${state.banesco.length} filas`;
 }
 
 /* ============================================================
-   核心比对 —— 以 Orden 为单位
+   核心比对 —— 以 Orden 为单位，但逐期（cuota）分析
    ============================================================ */
 function runCompare() {
   state.scale = parseFloat(document.getElementById('scaleSel').value) || 1;
@@ -799,6 +612,8 @@ function runCompare() {
   const tol = state.tolerance;
   state.selected.clear();
   state.activeMonths.clear();
+  state.activeStatus.clear();   // 默认全部状态可见
+  state.expanded.clear();
 
   const banescoPos = state.banesco
     .filter(b => !isNaN(b.monto) && b.monto > 0)
@@ -815,6 +630,7 @@ function runCompare() {
   const results = [];
 
   for (const [ordenKey, items] of ordenGroups) {
+    // ---- 参考号集合 ----
     const refsInOrden = [];
     const refsAllForms = [];
     for (const it of items) {
@@ -823,50 +639,76 @@ function runCompare() {
       if (it.refStd && !refsAllForms.includes(it.refStd)) refsAllForms.push(it.refStd);
     }
 
+    // ---- 银行匹配 ----
     const matches = [];
     const usedInThisOrden = new Set();
-
     const tryMatch = (b) => {
       const bankKey = b.rowNum + '|' + b.file + '|' + b.sheet;
       if (usedInThisOrden.has(bankKey)) return false;
       if (matches.includes(b)) return false;
-      matches.push(b);
-      usedInThisOrden.add(bankKey);
-      return true;
+      matches.push(b); usedInThisOrden.add(bankKey); return true;
     };
-
     for (const ref of refsAllForms) {
-      const exact = banescoPos.filter(b =>
-        b.refStd === ref || b.refDigits === ref
-      );
-      if (exact.length) {
-        exact.forEach(tryMatch);
-        continue;
-      }
+      const exact = banescoPos.filter(b => b.refStd === ref || b.refDigits === ref);
+      if (exact.length) { exact.forEach(tryMatch); continue; }
       const suffix = banescoPos.filter(b => {
         if (!b.refStd && !b.refDigits) return false;
-        return refsMatch(ref, b.refStd) ||
-               refsMatch(ref, b.refDigits) ||
-               refsMatch('0' + ref, b.refStd) ||
-               refsMatch('0' + ref, b.refDigits);
+        return refsMatch(ref, b.refStd) || refsMatch(ref, b.refDigits) || refsMatch('0' + ref, b.refStd) || refsMatch('0' + ref, b.refDigits);
       });
       suffix.forEach(tryMatch);
     }
-
     matches.forEach(m => usedBanesco.add(m));
 
     let matchType = 'none';
     if (matches.length > 0) {
-      const allExact = matches.every(m =>
-        refsAllForms.includes(m.refStd) || refsAllForms.includes(m.refDigits)
-      );
+      const allExact = matches.every(m => refsAllForms.includes(m.refStd) || refsAllForms.includes(m.refDigits));
       matchType = allExact ? 'exact' : 'suffix';
     }
+
+    // ---- 逐期匹配：把银行到账按顺序分配到 cuota ----
+    // 对每个 cuota，计算其被匹配到的金额（按订单内 cuota 顺序 + 银行到账顺序）
+    let remainingBank = matches.map(m => m.montoBs);
+    const cuotaDetails = items.map((it, idx) => {
+      const cuotaAmt = isNaN(it.debito) ? 0 : it.debito;
+      let covered = 0;
+      // 从 remainingBank 中分配（简单 FIFO，先到先得）
+      let need = cuotaAmt;
+      for (let i = 0; i < remainingBank.length && need > 0.01; i++) {
+        if (remainingBank[i] <= 0.01) continue;
+        const take = Math.min(remainingBank[i], need);
+        remainingBank[i] -= take;
+        covered += take;
+        need -= take;
+      }
+      const diff = cuotaAmt - covered;
+      let st;
+      if (cuotaAmt <= 0.01) st = 'zero';
+      else if (diff <= 0.01) st = 'paid';
+      else if (covered <= 0.01) st = 'unpaid';
+      else st = 'partial';
+      return {
+        index: idx,
+        cuota: it.cuota || '—',
+        fecha: it.fecha,
+        factura: it.factura || '',
+        referencia: it.referencia,
+        debito: cuotaAmt,
+        covered,
+        diff,
+        status: st
+      };
+    });
+
+    // 本期中未匹配的 cuota 列表（cashea 显示已付但银行无入账）
+    const unpaidCuotas = cuotaDetails.filter(c => c.status === 'unpaid');
+    const partialCuotas = cuotaDetails.filter(c => c.status === 'partial');
+    const uncoveredCount = unpaidCuotas.length + partialCuotas.length;
 
     const cTotalBs = items.reduce((s, x) => s + (isNaN(x.debito) ? 0 : x.debito), 0);
     const bTotalBs = matches.reduce((s, x) => s + x.montoBs, 0);
     const diffBs = cTotalBs - bTotalBs;
 
+    // 重复 cuota 检测
     const cuotaCount = {};
     for (const it of items) {
       const c = String(it.cuota ?? '').trim();
@@ -875,46 +717,40 @@ function runCompare() {
     }
     const dupCuotas = Object.entries(cuotaCount).filter(([, n]) => n > 1).map(([k]) => k);
 
-    const amtCount = {};
-    for (const it of items) {
-      if (isNaN(it.debito)) continue;
-      const k = it.debito.toFixed(2);
-      amtCount[k] = (amtCount[k] || 0) + 1;
-    }
-    const dupAmounts = Object.entries(amtCount).filter(([, n]) => n > 1).map(([k]) => k);
-
     const badStatus = items.some(i => i.status && i.status.toUpperCase() !== 'CONCILIADO');
 
-    // ★ 新增：检测 Cashea 与 Banesco 日期不同但参考号匹配
+    // 日期不一致
     const dateMismatch = matches.some(m => {
       const cDate = items[0]?.fecha || '';
       const bDate = m.fecha || '';
       return cDate && bDate && cDate !== bDate;
     });
 
+    // ---- 状态判定（逐期优先） ----
     let status = 'ok';
     let note = '';
     let kind = 'ok';
 
     if (matches.length === 0) {
-      status = 'err';
-      kind = 'missing';
-      note = 'Cashea registra el pago pero NO existe ingreso en Banesco';
+      status = 'err'; kind = 'missing';
+      note = `Cashea registra ${items.length} cuota(s) pero NO existe ingreso en Banesco`;
+    } else if (uncoveredCount > 0) {
+      // 有 cuota 未完全匹配
+      status = 'err'; kind = 'short';
+      const names = [...unpaidCuotas.map(c => c.cuota), ...partialCuotas.map(c => `${c.cuota}(parcial)`)]
+        .filter(x => x && x !== '—');
+      note = `Cashea muestra ${items.length} cuota(s) pagadas, pero ${uncoveredCount} cuota(s) sin dinero recibido: ${names.join(', ') || '—'}`;
     } else if (diffBs >= tol) {
-      status = 'err';
-      kind = 'short';
+      status = 'err'; kind = 'short';
       note = `Faltan ${fmtBs(diffBs)} Bs por recibir en Banesco (≥ ${fmtBs(tol)} Bs)`;
     } else if (diffBs <= -tol) {
-      status = 'warn';
-      kind = 'extra';
+      status = 'warn'; kind = 'extra';
       note = `Banesco recibió ${fmtBs(Math.abs(diffBs))} Bs de más (≥ ${fmtBs(tol)} Bs)`;
     } else if (dupCuotas.length) {
-      status = 'dup';
-      kind = 'dup';
+      status = 'dup'; kind = 'dup';
       note = `Cuota(s) duplicada(s) en Cashea: ${dupCuotas.join(', ')}`;
     } else if (badStatus) {
-      status = 'warn';
-      kind = 'warn';
+      status = 'warn'; kind = 'warn';
       note = `Estado no conciliado: ${[...new Set(items.map(i => i.status))].join(', ')}`;
     } else {
       status = 'ok';
@@ -928,7 +764,6 @@ function runCompare() {
       }
     }
 
-    // ★ 新增：如果日期不同，标记为 date 类型（但状态仍保持为 ok，仅添加备注和标签）
     if (dateMismatch && status === 'ok') {
       kind = 'date';
       const cDate = items[0]?.fecha || '';
@@ -937,24 +772,18 @@ function runCompare() {
     }
 
     const monthKey = getMonthKey(items[0]?.fecha) || getMonthKey(matches[0]?.fecha) || '';
-
-    // ★ 新增：收集发票号
     const facturas = items.map(i => i.factura).filter(f => f && f.trim() !== '');
     const facturaDisplay = facturas.length ? facturas.join(', ') : '';
 
     results.push({
       ordenKey,
       ordenDisplay: ordenKey.startsWith('REF:') ? '' : ordenKey,
-      refsInOrden,
-      items,
-      matches,
-      matchType,
+      refsInOrden, items, matches, matchType,
       cTotalBs, bTotalBs, diffBs,
       status, kind, note,
-      dupCuotas, dupAmounts, badStatus,
-      monthKey,
-      dateMismatch,
-      facturaDisplay
+      dupCuotas, badStatus,
+      monthKey, dateMismatch, facturaDisplay,
+      cuotaDetails, unpaidCuotas, partialCuotas
     });
   }
 
@@ -968,32 +797,64 @@ function runCompare() {
   }
   const banescoDup = [...banescoGroups.entries()].filter(([, arr]) => arr.length > 1);
 
-  // ★ 保存结果并重新渲染
-  state.result = {
-    results,
-    banescoOnly,
-    banescoDup,
-    banescoPos,
-    usedBanesco
-  };
+  state.result = { results, banescoOnly, banescoDup, banescoPos, usedBanesco };
 
-  // 初始化月份过滤器
   const months = [...new Set(results.map(r => r.monthKey).filter(Boolean))].sort().reverse();
   state.activeMonths = new Set(months);
 
   renderAll();
-
   document.getElementById('summary').style.display = 'grid';
   document.getElementById('resultsWrap').style.display = 'block';
   document.getElementById('exportBtn').disabled = false;
 }
 
 /* ============================================================
-   渲染
+   过滤 & 渲染
    ============================================================ */
+function getFilteredResults() {
+  if (!state.result) return [];
+  let results = state.result.results;
+
+  // 月份过滤
+  if (state.activeMonths.size) {
+    results = results.filter(r => state.activeMonths.has(r.monthKey));
+  }
+
+  // 状态过滤
+  if (state.activeStatus.size) {
+    results = results.filter(r => {
+      const hit = STATUS_FILTERS.some(f => state.activeStatus.has(f.key) && f.test(r));
+      return hit;
+    });
+  }
+
+  // 搜索过滤
+  if (state.searchTerm.trim()) {
+    const term = state.searchTerm.toLowerCase().trim();
+    results = results.filter(r => {
+      const cuotaText = r.cuotaDetails.map(c => `${c.cuota} ${c.referencia} ${c.fecha} ${c.factura}`).join(' ');
+      const searchable = [
+        r.ordenKey, r.facturaDisplay, r.note, cuotaText,
+        ...r.refsInOrden,
+        ...r.items.map(i => i.referencia),
+        ...r.items.map(i => i.fecha),
+        ...r.items.map(i => i.factura),
+        ...r.items.map(i => i.cuota),
+        ...r.matches.map(m => m.referencia),
+        ...r.matches.map(m => m.fecha),
+        r.cTotalBs.toFixed(2), r.bTotalBs.toFixed(2), r.diffBs.toFixed(2)
+      ].join(' ').toLowerCase();
+      return searchable.includes(term);
+    });
+  }
+
+  return results;
+}
+
 function renderAll() {
   renderSummary();
   renderMonthFilter();
+  renderStatusFilter();
   renderTabs();
   renderPanels();
   updateSelectionUI();
@@ -1003,21 +864,24 @@ function renderSummary() {
   if (!state.result) return;
   const { results, banescoOnly, banescoDup } = state.result;
   const missing = results.filter(r => r.kind === 'missing');
-  const anomalies = results.filter(r => r.kind === 'short' || r.kind === 'extra' || r.kind === 'warn');
+  const short = results.filter(r => r.kind === 'short');
+  const extra = results.filter(r => r.kind === 'extra');
   const dups = results.filter(r => r.kind === 'dup');
-  const ok = results.filter(r => r.status === 'ok');
+  const ok = results.filter(r => r.status === 'ok' && r.kind !== 'dup');
   const dateMismatch = results.filter(r => r.dateMismatch);
+  const uncoveredCuotas = results.reduce((s, r) => s + (r.unpaidCuotas.length + r.partialCuotas.length), 0);
 
-  const summaryEl = document.getElementById('summary');
-  summaryEl.innerHTML = `
-    <div class="stat"><div class="num">${results.length}</div><div class="lbl">Órdenes totales</div></div>
+  document.getElementById('summary').innerHTML = `
+    <div class="stat"><div class="num">${results.length}</div><div class="lbl">Órdenes</div></div>
     <div class="stat ok"><div class="num">${ok.length}</div><div class="lbl">Conciliadas</div></div>
     <div class="stat err"><div class="num">${missing.length}</div><div class="lbl">No recibidos</div></div>
-    <div class="stat warn"><div class="num">${anomalies.length}</div><div class="lbl">Anomalías</div></div>
+    <div class="stat err"><div class="num">${short.length}</div><div class="lbl">Falta</div></div>
+    <div class="stat warn"><div class="num">${extra.length}</div><div class="lbl">Extra</div></div>
     <div class="stat pink"><div class="num">${dups.length}</div><div class="lbl">Duplicados</div></div>
-    <div class="stat info"><div class="num">${dateMismatch.length}</div><div class="lbl">Fechas distintas</div></div>
+    <div class="stat info"><div class="num">${dateMismatch.length}</div><div class="lbl">Fechas ≠</div></div>
+    <div class="stat darkred"><div class="num">${uncoveredCuotas}</div><div class="lbl">Cuotas sin recibir</div></div>
     <div class="stat"><div class="num">${banescoOnly.length}</div><div class="lbl">Solo Banesco</div></div>
-    <div class="stat darkred"><div class="num">${banescoDup.length}</div><div class="lbl">Ref. duplicadas Bco</div></div>
+    <div class="stat darkred"><div class="num">${banescoDup.length}</div><div class="lbl">Ref. dup Bco</div></div>
   `;
 }
 
@@ -1027,33 +891,53 @@ function renderMonthFilter() {
   const months = [...new Set(results.map(r => r.monthKey).filter(Boolean))].sort().reverse();
   const filterEl = document.getElementById('monthFilter');
   const chipsEl = document.getElementById('monthChips');
-
   if (!months.length) { filterEl.classList.remove('show'); return; }
   filterEl.classList.add('show');
-
   const counts = {};
   results.forEach(r => { if (r.monthKey) counts[r.monthKey] = (counts[r.monthKey] || 0) + 1; });
-
   chipsEl.innerHTML = months.map(m => `
     <button class="month-chip ${state.activeMonths.has(m) ? 'active' : ''}" data-month="${escapeAttr(m)}">
       ${fmtMonthLabel(m)}<span class="mc-count">${counts[m] || 0}</span>
     </button>
   `).join('');
-
   chipsEl.querySelectorAll('.month-chip').forEach(btn => {
     btn.addEventListener('click', () => {
       const m = btn.dataset.month;
-      if (state.activeMonths.has(m)) state.activeMonths.delete(m);
-      else state.activeMonths.add(m);
+      if (state.activeMonths.has(m)) state.activeMonths.delete(m); else state.activeMonths.add(m);
       if (!state.activeMonths.size) months.forEach(x => state.activeMonths.add(x));
       renderAll();
     });
   });
 }
 
-function renderTabs() {
+function renderStatusFilter() {
   if (!state.result) return;
   const { results } = state.result;
+  const chipsEl = document.getElementById('statusChips');
+  const counts = {};
+  STATUS_FILTERS.forEach(f => {
+    counts[f.key] = results.filter(f.test).length;
+  });
+  chipsEl.innerHTML = STATUS_FILTERS.map(f => `
+    <button class="status-chip ${f.cls} ${state.activeStatus.has(f.key) ? 'active' : ''}" data-status="${f.key}">
+      ${f.label}<span class="sc-count">${counts[f.key]}</span>
+    </button>
+  `).join('') + `
+    <button class="status-chip" id="statusClearBtn" style="border-style:dashed;">✕ Quitar filtro</button>
+  `;
+  chipsEl.querySelectorAll('.status-chip[data-status]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.status;
+      if (state.activeStatus.has(k)) state.activeStatus.delete(k); else state.activeStatus.add(k);
+      renderAll();
+    });
+  });
+  const clearBtn = document.getElementById('statusClearBtn');
+  if (clearBtn) clearBtn.addEventListener('click', () => { state.activeStatus.clear(); renderAll(); });
+}
+
+function renderTabs() {
+  if (!state.result) return;
   const filtered = getFilteredResults();
   const missing = filtered.filter(r => r.kind === 'missing');
   const anomalies = filtered.filter(r => r.kind === 'short' || r.kind === 'extra' || r.kind === 'warn');
@@ -1062,41 +946,9 @@ function renderTabs() {
   const badgeMissing = document.getElementById('badgeMissing');
   const badgeAnom = document.getElementById('badgeAnom');
   const badgeDup = document.getElementById('badgeDup');
-
   badgeMissing.textContent = missing.length; badgeMissing.style.display = missing.length ? '' : 'none';
   badgeAnom.textContent = anomalies.length; badgeAnom.style.display = anomalies.length ? '' : 'none';
   badgeDup.textContent = dups.length; badgeDup.style.display = dups.length ? '' : 'none';
-}
-
-function getFilteredResults() {
-  if (!state.result) return [];
-  let results = state.result.results;
-  // 月份过滤
-  if (state.activeMonths.size) {
-    results = results.filter(r => state.activeMonths.has(r.monthKey));
-  }
-  // 搜索过滤
-  if (state.searchTerm.trim()) {
-    const term = state.searchTerm.toLowerCase().trim();
-    results = results.filter(r => {
-      const searchable = [
-        r.ordenKey,
-        r.facturaDisplay,
-        r.note,
-        ...r.refsInOrden,
-        ...r.items.map(i => i.referencia),
-        ...r.items.map(i => i.fecha),
-        ...r.items.map(i => i.factura),
-        ...r.matches.map(m => m.referencia),
-        ...r.matches.map(m => m.fecha),
-        r.cTotalBs.toFixed(2),
-        r.bTotalBs.toFixed(2),
-        r.diffBs.toFixed(2)
-      ].join(' ').toLowerCase();
-      return searchable.includes(term);
-    });
-  }
-  return results;
 }
 
 function renderPanels() {
@@ -1110,208 +962,242 @@ function renderPanels() {
   updateSelectionUI();
 }
 
+/* ---------- 通用：渲染 cuota 展开明细 ---------- */
+function renderCuotaDetail(r) {
+  const rows = r.cuotaDetails.map(c => {
+    const statusLabel = c.status === 'paid' ? '<span class="tag tag-ok">Recibido</span>'
+      : c.status === 'partial' ? '<span class="tag tag-warn">Parcial</span>'
+      : c.status === 'unpaid' ? '<span class="tag tag-err">NO recibido</span>'
+      : '<span class="tag tag-info">—</span>';
+    const rowClass = c.status === 'unpaid' ? 'cuota-unpaid' : c.status === 'partial' ? 'cuota-partial' : c.status === 'paid' ? 'cuota-paid' : '';
+    return `
+      <tr class="${rowClass}">
+        <td class="mono">${escapeHtml(c.cuota || '—')}</td>
+        <td>${escapeHtml(c.fecha || '—')}</td>
+        <td>${escapeHtml(c.factura || '—')}</td>
+        <td class="mono">${escapeHtml(c.referencia || '—')}</td>
+        <td class="num">${fmtBs(c.debito)}</td>
+        <td class="num">${fmtBs(c.covered)}</td>
+        <td class="num" style="color:${c.diff > 0.01 ? 'var(--err)' : 'inherit'}">${fmtBs(c.diff)}</td>
+        <td>${statusLabel}</td>
+      </tr>
+    `;
+  }).join('');
+
+  return `
+    <tr class="sub-row">
+      <td colspan="12" style="padding:0;">
+        <div class="cuota-detail-wrap">
+          <div class="cd-head">Detalle por cuota — Orden <b>${escapeHtml(r.ordenDisplay || r.ordenKey)}</b>
+            · Cashea total: <b>${fmtBs(r.cTotalBs)} Bs</b>
+            · Banesco total: <b>${fmtBs(r.bTotalBs)} Bs</b>
+            · Diferencia: <b>${fmtBs(r.diffBs)} Bs</b>
+            · Cuotas sin recibir: <b style="color:var(--err)">${r.unpaidCuotas.length + r.partialCuotas.length}</b>
+          </div>
+          <table class="cuota-detail-table">
+            <thead>
+              <tr>
+                <th>Cuota</th><th>Fecha Cashea</th><th>Nro Factura</th><th>Referencia</th>
+                <th class="num">Monto Bs</th><th class="num">Recibido Bs</th>
+                <th class="num">Falta Bs</th><th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+/* ---------- No recibidos ---------- */
 function renderMissingPanel() {
   const filtered = getFilteredResults();
   const missing = filtered.filter(r => r.kind === 'missing');
   const panel = document.getElementById('panelMissing');
+  if (!missing.length) { panel.innerHTML = '<div class="empty">No hay pagos no recibidos</div>'; return; }
 
-  if (!missing.length) {
-    panel.innerHTML = '<div class="empty">No hay pagos no recibidos</div>';
-    return;
-  }
+  const body = missing.map(r => {
+    const expanded = state.expanded.has(r.ordenKey);
+    return `
+      <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
+        <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
+        <td><button class="expand-toggle" data-expand="${escapeAttr(r.ordenKey)}">${expanded ? '−' : '+'}</button></td>
+        <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
+        <td>${escapeHtml(r.facturaDisplay || '—')}</td>
+        <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
+        <td>${escapeHtml(r.items[0]?.fecha || '—')}</td>
+        <td class="num bs">${fmtBs(r.cTotalBs)}</td>
+        <td>${r.items.map(i => i.cuota).filter(Boolean).join(', ') || '—'}</td>
+        <td><span class="tag tag-missing">Missing</span></td>
+        <td class="note-col">${escapeHtml(r.note)}</td>
+      </tr>
+      ${expanded ? renderCuotaDetail(r) : ''}
+    `;
+  }).join('');
 
   panel.innerHTML = `
     <table>
       <thead><tr>
         <th class="chk"></th>
-        <th>Orden</th>
-        <th>Nro Factura</th>
-        <th>Referencia</th>
-        <th>Fecha Cashea</th>
-        <th class="num">Monto Bs</th>
-        <th>Cuota(s)</th>
-        <th>Nota</th>
+        <th style="width:36px;"></th>
+        <th>Orden</th><th>Nro Factura</th><th>Referencia</th>
+        <th>Fecha Cashea</th><th class="num">Monto Bs</th>
+        <th>Cuota(s)</th><th>Estado</th><th>Nota</th>
       </tr></thead>
-      <tbody>
-        ${missing.map(r => `
-          <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
-            <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
-            <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
-            <td>${escapeHtml(r.facturaDisplay || '—')}</td>
-            <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
-            <td>${escapeHtml(r.items[0]?.fecha || '—')}</td>
-            <td class="num bs">${fmtBs(r.cTotalBs)}</td>
-            <td class="cuotas-cell">${r.items.map(i => i.cuota).filter(Boolean).join(', ') || '—'}</td>
-            <td class="note-col">${escapeHtml(r.note)}</td>
-          </tr>
-        `).join('')}
-      </tbody>
+      <tbody>${body}</tbody>
     </table>
   `;
   bindCheckboxes(panel);
+  bindExpand(panel);
 }
 
+/* ---------- 异常（Falta / Extra / Estado） ---------- */
 function renderAnomaliesPanel() {
   const filtered = getFilteredResults();
   const anomalies = filtered.filter(r => r.kind === 'short' || r.kind === 'extra' || r.kind === 'warn');
   const panel = document.getElementById('panelAnomalies');
+  if (!anomalies.length) { panel.innerHTML = '<div class="empty">No hay anomalías</div>'; return; }
 
-  if (!anomalies.length) {
-    panel.innerHTML = '<div class="empty">No hay anomalías</div>';
-    return;
-  }
+  const body = anomalies.map(r => {
+    const expanded = state.expanded.has(r.ordenKey);
+    const cDate = r.items[0]?.fecha || '—';
+    const bDate = r.matches[0]?.fecha || '—';
+    const kindTag = r.kind === 'short' ? '<span class="tag tag-err">Falta</span>'
+      : r.kind === 'extra' ? '<span class="tag tag-warn">Extra</span>'
+      : '<span class="tag tag-info">Estado</span>';
+    const uncovered = r.unpaidCuotas.length + r.partialCuotas.length;
+    return `
+      <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
+        <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
+        <td><button class="expand-toggle" data-expand="${escapeAttr(r.ordenKey)}">${expanded ? '−' : '+'}</button></td>
+        <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
+        <td>${escapeHtml(r.facturaDisplay || '—')}</td>
+        <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
+        <td>${escapeHtml(cDate)}</td>
+        <td>${escapeHtml(bDate)}</td>
+        <td class="num">${fmtBs(r.cTotalBs)}</td>
+        <td class="num">${fmtBs(r.bTotalBs)}</td>
+        <td class="num" style="color:${r.diffBs > 0 ? 'var(--err)' : 'var(--warn)'}">${fmtBs(r.diffBs)}</td>
+        <td>${uncovered > 0 ? `<span class="tag tag-err">${uncovered} sin recibir</span>` : '—'}</td>
+        <td>${kindTag}</td>
+        <td class="note-col">${escapeHtml(r.note)}</td>
+      </tr>
+      ${expanded ? renderCuotaDetail(r) : ''}
+    `;
+  }).join('');
 
   panel.innerHTML = `
     <table>
       <thead><tr>
-        <th class="chk"></th>
-        <th>Orden</th>
-        <th>Nro Factura</th>
-        <th>Referencia</th>
-        <th>Fecha Cashea</th>
-        <th>Fecha Banesco</th>
-        <th class="num">Cashea Bs</th>
-        <th class="num">Banesco Bs</th>
-        <th class="num">Diferencia</th>
-        <th>Tipo</th>
-        <th>Nota</th>
+        <th class="chk"></th><th style="width:36px;"></th>
+        <th>Orden</th><th>Nro Factura</th><th>Referencia</th>
+        <th>Fecha Cashea</th><th>Fecha Banesco</th>
+        <th class="num">Cashea Bs</th><th class="num">Banesco Bs</th>
+        <th class="num">Diferencia</th><th>Cuotas sin recibir</th><th>Tipo</th><th>Nota</th>
       </tr></thead>
-      <tbody>
-        ${anomalies.map(r => {
-          const cDate = r.items[0]?.fecha || '—';
-          const bDate = r.matches[0]?.fecha || '—';
-          return `
-          <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
-            <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
-            <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
-            <td>${escapeHtml(r.facturaDisplay || '—')}</td>
-            <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
-            <td>${escapeHtml(cDate)}</td>
-            <td>${escapeHtml(bDate)}</td>
-            <td class="num">${fmtBs(r.cTotalBs)}</td>
-            <td class="num">${fmtBs(r.bTotalBs)}</td>
-            <td class="num" style="color:${r.diffBs > 0 ? 'var(--err)' : 'var(--warn)'}">${fmtBs(r.diffBs)}</td>
-            <td><span class="tag tag-${r.kind === 'short' ? 'err' : r.kind === 'extra' ? 'warn' : 'info'}">${r.kind === 'short' ? 'Falta' : r.kind === 'extra' ? 'Exceso' : 'Estado'}</span></td>
-            <td class="note-col">${escapeHtml(r.note)}</td>
-          </tr>`;
-        }).join('')}
-      </tbody>
+      <tbody>${body}</tbody>
     </table>
   `;
   bindCheckboxes(panel);
+  bindExpand(panel);
 }
 
+/* ---------- Duplicados ---------- */
 function renderDupPanel() {
   const filtered = getFilteredResults();
   const dups = filtered.filter(r => r.kind === 'dup');
   const panel = document.getElementById('panelDup');
+  if (!dups.length) { panel.innerHTML = '<div class="empty">No hay duplicados</div>'; return; }
 
-  if (!dups.length) {
-    panel.innerHTML = '<div class="empty">No hay duplicados</div>';
-    return;
-  }
+  const body = dups.map(r => {
+    const expanded = state.expanded.has(r.ordenKey);
+    return `
+      <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
+        <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
+        <td><button class="expand-toggle" data-expand="${escapeAttr(r.ordenKey)}">${expanded ? '−' : '+'}</button></td>
+        <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
+        <td>${escapeHtml(r.facturaDisplay || '—')}</td>
+        <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
+        <td>${escapeHtml(r.items[0]?.fecha || '—')}</td>
+        <td class="num">${fmtBs(r.cTotalBs)}</td>
+        <td>${escapeHtml(r.dupCuotas.join(', ') || '—')}</td>
+        <td class="note-col">${escapeHtml(r.note)}</td>
+      </tr>
+      ${expanded ? renderCuotaDetail(r) : ''}
+    `;
+  }).join('');
 
   panel.innerHTML = `
     <table>
       <thead><tr>
-        <th class="chk"></th>
-        <th>Orden</th>
-        <th>Nro Factura</th>
-        <th>Referencia</th>
-        <th>Fecha Cashea</th>
-        <th class="num">Monto Bs</th>
-        <th>Cuotas duplicadas</th>
-        <th>Nota</th>
+        <th class="chk"></th><th style="width:36px;"></th>
+        <th>Orden</th><th>Nro Factura</th><th>Referencia</th>
+        <th>Fecha Cashea</th><th class="num">Monto Bs</th>
+        <th>Cuotas duplicadas</th><th>Nota</th>
       </tr></thead>
-      <tbody>
-        ${dups.map(r => `
-          <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
-            <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
-            <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
-            <td>${escapeHtml(r.facturaDisplay || '—')}</td>
-            <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
-            <td>${escapeHtml(r.items[0]?.fecha || '—')}</td>
-            <td class="num">${fmtBs(r.cTotalBs)}</td>
-            <td>${escapeHtml(r.dupCuotas.join(', ') || '—')}</td>
-            <td class="note-col">${escapeHtml(r.note)}</td>
-          </tr>
-        `).join('')}
-      </tbody>
+      <tbody>${body}</tbody>
     </table>
   `;
   bindCheckboxes(panel);
+  bindExpand(panel);
 }
 
+/* ---------- 已匹配 ---------- */
 function renderMatchedPanel() {
   const filtered = getFilteredResults();
   const matched = filtered.filter(r => r.status === 'ok' && r.kind !== 'dup');
   const panel = document.getElementById('panelMatched');
+  if (!matched.length) { panel.innerHTML = '<div class="empty">No hay conciliados</div>'; return; }
 
-  if (!matched.length) {
-    panel.innerHTML = '<div class="empty">No hay conciliados</div>';
-    return;
-  }
+  const body = matched.map(r => {
+    const expanded = state.expanded.has(r.ordenKey);
+    const cDate = r.items[0]?.fecha || '—';
+    const bDate = r.matches[0]?.fecha || '—';
+    const isDateMismatch = r.dateMismatch;
+    return `
+      <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
+        <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
+        <td><button class="expand-toggle" data-expand="${escapeAttr(r.ordenKey)}">${expanded ? '−' : '+'}</button></td>
+        <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
+        <td>${escapeHtml(r.facturaDisplay || '—')}</td>
+        <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
+        <td>${escapeHtml(cDate)}</td>
+        <td>${isDateMismatch ? `<span class="tag tag-date">${escapeHtml(bDate)}</span>` : escapeHtml(bDate)}</td>
+        <td class="num">${fmtBs(r.cTotalBs)}</td>
+        <td class="num">${fmtBs(r.bTotalBs)}</td>
+        <td class="num">${fmtBs(r.diffBs)}</td>
+        <td>${isDateMismatch ? '<span class="tag tag-date">Fecha ≠</span>' : `<span class="tag tag-${r.matchType === 'exact' ? 'exact' : 'suffix'}">${r.matchType === 'exact' ? 'Exacta' : 'Sufijo'}</span>`}</td>
+        <td class="note-col">${escapeHtml(r.note)}</td>
+      </tr>
+      ${expanded ? renderCuotaDetail(r) : ''}
+    `;
+  }).join('');
 
   panel.innerHTML = `
     <table>
       <thead><tr>
-        <th class="chk"></th>
-        <th>Orden</th>
-        <th>Nro Factura</th>
-        <th>Referencia</th>
-        <th>Fecha Cashea</th>
-        <th>Fecha Banesco</th>
-        <th class="num">Cashea Bs</th>
-        <th class="num">Banesco Bs</th>
-        <th class="num">Diferencia</th>
-        <th>Tipo</th>
-        <th>Nota</th>
+        <th class="chk"></th><th style="width:36px;"></th>
+        <th>Orden</th><th>Nro Factura</th><th>Referencia</th>
+        <th>Fecha Cashea</th><th>Fecha Banesco</th>
+        <th class="num">Cashea Bs</th><th class="num">Banesco Bs</th><th class="num">Diferencia</th>
+        <th>Tipo</th><th>Nota</th>
       </tr></thead>
-      <tbody>
-        ${matched.map(r => {
-          const cDate = r.items[0]?.fecha || '—';
-          const bDate = r.matches[0]?.fecha || '—';
-          const isDateMismatch = r.dateMismatch;
-          return `
-          <tr class="${state.selected.has(r.ordenKey) ? 'row-selected' : ''}">
-            <td class="chk"><input type="checkbox" data-orden="${escapeAttr(r.ordenKey)}" ${state.selected.has(r.ordenKey) ? 'checked' : ''}></td>
-            <td class="mono">${escapeHtml(r.ordenDisplay || r.ordenKey)}</td>
-            <td>${escapeHtml(r.facturaDisplay || '—')}</td>
-            <td class="mono">${r.refsInOrden.map(x => escapeHtml(x)).join(', ') || '—'}</td>
-            <td>${escapeHtml(cDate)}</td>
-            <td>${isDateMismatch ? `<span class="tag tag-date">${escapeHtml(bDate)}</span>` : escapeHtml(bDate)}</td>
-            <td class="num">${fmtBs(r.cTotalBs)}</td>
-            <td class="num">${fmtBs(r.bTotalBs)}</td>
-            <td class="num">${fmtBs(r.diffBs)}</td>
-            <td>${isDateMismatch ? '<span class="tag tag-date">Fecha ≠</span>' : `<span class="tag tag-${r.matchType === 'exact' ? 'exact' : 'suffix'}">${r.matchType === 'exact' ? 'Exacta' : 'Sufijo'}</span>`}</td>
-            <td class="note-col">${escapeHtml(r.note)}</td>
-          </tr>`;
-        }).join('')}
-      </tbody>
+      <tbody>${body}</tbody>
     </table>
   `;
   bindCheckboxes(panel);
+  bindExpand(panel);
 }
 
 function renderRefCheckPanel() {
   if (!state.result) return;
   const { banescoDup } = state.result;
   const panel = document.getElementById('panelRefCheck');
-
-  if (!banescoDup.length) {
-    panel.innerHTML = '<div class="empty">No hay referencias duplicadas en Banesco</div>';
-    return;
-  }
-
+  if (!banescoDup.length) { panel.innerHTML = '<div class="empty">No hay referencias duplicadas en Banesco</div>'; return; }
   panel.innerHTML = `
     <table>
-      <thead><tr>
-        <th>Referencia</th>
-        <th># Ingresos</th>
-        <th>Montos Bs</th>
-        <th>Fechas</th>
-        <th>Archivos</th>
-      </tr></thead>
+      <thead><tr><th>Referencia</th><th># Ingresos</th><th>Montos Bs</th><th>Fechas</th><th>Archivos</th></tr></thead>
       <tbody>
         ${banescoDup.map(([ref, arr]) => `
           <tr>
@@ -1331,21 +1217,10 @@ function renderBanescoOnlyPanel() {
   if (!state.result) return;
   const { banescoOnly } = state.result;
   const panel = document.getElementById('panelBanescoOnly');
-
-  if (!banescoOnly.length) {
-    panel.innerHTML = '<div class="empty">No hay ingresos solo en Banesco</div>';
-    return;
-  }
-
+  if (!banescoOnly.length) { panel.innerHTML = '<div class="empty">No hay ingresos solo en Banesco</div>'; return; }
   panel.innerHTML = `
     <table>
-      <thead><tr>
-        <th>Fecha</th>
-        <th>Referencia</th>
-        <th>Descripción</th>
-        <th class="num">Monto Bs</th>
-        <th>Archivo</th>
-      </tr></thead>
+      <thead><tr><th>Fecha</th><th>Referencia</th><th>Descripción</th><th class="num">Monto Bs</th><th>Archivo</th></tr></thead>
       <tbody>
         ${banescoOnly.map(b => `
           <tr>
@@ -1365,9 +1240,18 @@ function bindCheckboxes(panel) {
   panel.querySelectorAll('input[type=checkbox][data-orden]').forEach(cb => {
     cb.addEventListener('change', () => {
       const key = cb.dataset.orden;
-      if (cb.checked) state.selected.add(key);
-      else state.selected.delete(key);
+      if (cb.checked) state.selected.add(key); else state.selected.delete(key);
       updateSelectionUI();
+      renderPanels();
+    });
+  });
+}
+
+function bindExpand(panel) {
+  panel.querySelectorAll('.expand-toggle[data-expand]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.expand;
+      if (state.expanded.has(key)) state.expanded.delete(key); else state.expanded.add(key);
       renderPanels();
     });
   });
@@ -1378,58 +1262,35 @@ function updateSelectionUI() {
   const selCount = document.getElementById('selCount');
   selCount.textContent = `${count} seleccionado${count !== 1 ? 's' : ''}`;
   selCount.classList.toggle('zero', count === 0);
-
   document.getElementById('copySelectedBtn').disabled = count === 0;
   document.getElementById('downloadSelImgBtn').disabled = count === 0;
   document.getElementById('exportPdfSelBtn').disabled = count === 0;
-
   const floatBar = document.getElementById('floatSelBar');
-  const floatCount = document.getElementById('floatSelCount');
-  if (count > 0) {
-    floatBar.classList.add('show');
-    floatCount.textContent = count;
-  } else {
-    floatBar.classList.remove('show');
-  }
+  if (count > 0) { floatBar.classList.add('show'); document.getElementById('floatSelCount').textContent = count; }
+  else floatBar.classList.remove('show');
 }
 
 /* ============================================================
    事件绑定
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
-  // 上传
   ['cashea', 'banesco'].forEach(type => {
     const box = document.getElementById(type === 'cashea' ? 'boxCashea' : 'boxBanesco');
     const input = document.getElementById(type === 'cashea' ? 'fileCashea' : 'fileBanesco');
-
     box.addEventListener('click', () => input.click());
     box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('dragover'); });
     box.addEventListener('dragleave', () => box.classList.remove('dragover'));
-    box.addEventListener('drop', e => {
-      e.preventDefault();
-      box.classList.remove('dragover');
-      handleFiles(e.dataTransfer.files, type);
-    });
+    box.addEventListener('drop', e => { e.preventDefault(); box.classList.remove('dragover'); handleFiles(e.dataTransfer.files, type); });
     input.addEventListener('change', e => handleFiles(e.target.files, type));
   });
 
-  // 控制
   document.getElementById('compareBtn').addEventListener('click', runCompare);
   document.getElementById('resetBtn').addEventListener('click', () => location.reload());
 
-  // 搜索
   const searchInput = document.getElementById('searchInput');
-  searchInput.addEventListener('input', () => {
-    state.searchTerm = searchInput.value;
-    renderAll();
-  });
-  document.getElementById('searchClearBtn').addEventListener('click', () => {
-    searchInput.value = '';
-    state.searchTerm = '';
-    renderAll();
-  });
+  searchInput.addEventListener('input', () => { state.searchTerm = searchInput.value; renderAll(); });
+  document.getElementById('searchClearBtn').addEventListener('click', () => { searchInput.value = ''; state.searchTerm = ''; renderAll(); });
 
-  // 选项卡
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -1442,35 +1303,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 全选 / 清空
   document.getElementById('selectAllBtn').addEventListener('click', () => {
     const filtered = getFilteredResults();
-    const currentTab = state.currentTab;
+    const tab = state.currentTab;
     let target = [];
-    if (currentTab === 'missing') target = filtered.filter(r => r.kind === 'missing');
-    else if (currentTab === 'anomalies') target = filtered.filter(r => r.kind === 'short' || r.kind === 'extra' || r.kind === 'warn');
-    else if (currentTab === 'dup') target = filtered.filter(r => r.kind === 'dup');
-    else if (currentTab === 'matched') target = filtered.filter(r => r.status === 'ok' && r.kind !== 'dup');
+    if (tab === 'missing') target = filtered.filter(r => r.kind === 'missing');
+    else if (tab === 'anomalies') target = filtered.filter(r => r.kind === 'short' || r.kind === 'extra' || r.kind === 'warn');
+    else if (tab === 'dup') target = filtered.filter(r => r.kind === 'dup');
+    else if (tab === 'matched') target = filtered.filter(r => r.status === 'ok' && r.kind !== 'dup');
     else target = filtered;
     target.forEach(r => state.selected.add(r.ordenKey));
-    renderPanels();
-    updateSelectionUI();
+    renderPanels(); updateSelectionUI();
   });
 
-  document.getElementById('clearSelBtn').addEventListener('click', () => {
-    state.selected.clear();
-    renderPanels();
-    updateSelectionUI();
-  });
-
-  // 浮动栏
-  document.getElementById('floatClearBtn').addEventListener('click', () => {
-    state.selected.clear();
-    renderPanels();
-    updateSelectionUI();
-  });
-
-  // 导出（占位，保留原有功能）
+  document.getElementById('clearSelBtn').addEventListener('click', () => { state.selected.clear(); renderPanels(); updateSelectionUI(); });
+  document.getElementById('floatClearBtn').addEventListener('click', () => { state.selected.clear(); renderPanels(); updateSelectionUI(); });
   document.getElementById('exportBtn').addEventListener('click', () => showToast('Exportación Excel (implementación original conservada)', 'info'));
 });
 </script>
