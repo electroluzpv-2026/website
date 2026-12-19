@@ -98,9 +98,10 @@
 
     @media(max-width:640px){
         .header-mobile-compact{padding-top:6px!important;padding-bottom:6px!important}
-        .header-mobile-compact .logo-text h1{font-size:.85rem!important;line-height:1.1!important}
-        .header-mobile-compact .logo-text p{font-size:.4rem!important;letter-spacing:.06em!important}
-        .header-mobile-compact .logo-icon{width:30px!important;height:30px!important;border-radius:10px!important}
+        /* 店名字体放大 + 主题字体 */
+        .header-mobile-compact .logo-text h1{font-size:1.05rem!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.02em!important}
+        .header-mobile-compact .logo-text p{font-size:.5rem!important;letter-spacing:.06em!important}
+        .header-mobile-compact .logo-icon{width:34px!important;height:34px!important;border-radius:10px!important}
         #tasaBar .max-w-7xl{padding-top:2px!important;padding-bottom:2px!important}
         #h-tasa span{font-size:7px!important}#h-tasa .tasa-refresh-btn i{font-size:9px!important}
         #h-social a{width:26px!important;height:26px!important}#h-social a i{font-size:12px!important}
@@ -147,8 +148,18 @@
 
     .price-sort-btn{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1}
     .price-sort-btn:hover{background:#e2e8f0}.price-sort-btn.active{background:#2563eb;border-color:#2563eb;color:#fff}
-    .col-btn{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1}
-    .col-btn:hover{background:#e2e8f0}.col-btn.active{background:#cb0e4c;border-color:#cb0e4c;color:#fff}
+    /* 视图方块按钮 */
+    .col-btn{padding:3px;width:28px;height:28px;border-radius:8px;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .col-btn:hover{background:#e2e8f0}
+    .col-btn.active{background:#cb0e4c;border-color:#cb0e4c;color:#fff}
+    .col-btn svg{width:16px;height:16px}
+    .col-btn .grid-ico{display:grid;gap:1px;width:14px;height:14px}
+    .col-btn .grid-ico span{background:currentColor;border-radius:1px}
+    .col-btn[data-cols="2"] .grid-ico{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+    .col-btn[data-cols="4"] .grid-ico{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+    .col-btn[data-cols="5"] .grid-ico{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr)}
+    .col-btn[data-cols="6"] .grid-ico{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
+    .col-btn[data-cols="8"] .grid-ico{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(2,1fr)}
     .hide-agotado-btn{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#fff;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:4px}
     .hide-agotado-btn:hover{background:#f1f5f9}.hide-agotado-btn.active{background:#0f172a;border-color:#0f172a;color:#fff}
 
@@ -268,41 +279,7 @@
     @keyframes casheaPulse{0%,100%{box-shadow:0 0 16px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 24px rgba(250,204,21,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
     .cashea-highlight{background:linear-gradient(90deg,#FACC15 0%,#EAB308 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;text-shadow:0 0 14px rgba(250,204,21,.4)}
 
-    /* 表格视图（保留样式但不再使用） */
-    .table-grid{display:grid;grid-template-columns:1fr;gap:10px}
-    @media(min-width:768px){.table-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
-    .table-card{display:flex;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:box-shadow .2s,transform .2s;cursor:pointer;align-items:stretch}
-    .table-card:hover{box-shadow:0 8px 20px rgba(15,23,42,.10);transform:translateY(-2px)}
-    .table-card .tc-img{width:76px;height:76px;flex-shrink:0;border-radius:10px;overflow:hidden;background:#f8fafc;display:flex;align-items:center;justify-content:center}
-    .table-card .tc-img img{width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply}
-    .table-card .tc-body{flex:1;display:flex;flex-direction:column;min-width:0;justify-content:space-between}
-    .table-card .tc-code{font-size:9px;font-weight:700;color:#0f172a;letter-spacing:.04em;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif}
-    .table-card .tc-name{font-size:11px;font-weight:500;color:#1e293b;line-height:1.25;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .table-card .tc-brand{font-size:9px;font-weight:600;font-style:italic;color:#94a3b8;margin-top:2px}
-    .table-card .tc-prices{display:flex;gap:6px;margin-top:4px}
-    .table-card .tc-price{flex:1;background:#f8fafc;border-radius:6px;padding:3px 5px;text-align:center;border:1px solid #f1f5f9}
-    .table-card .tc-price.mayor{background:#eff6ff;border-color:#bfdbfe}
-    .table-card .tc-price-lbl{font-size:7px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;line-height:1}
-    .table-card .tc-price.mayor .tc-price-lbl{color:#2563eb}
-    .table-card .tc-price-val{font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:600;font-size:11px;color:#1e293b;line-height:1.2;margin-top:1px}
-    .table-card .tc-price.mayor .tc-price-val{color:#2563eb}
-    .table-card .tc-add{margin-left:auto;align-self:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(37,99,235,.35);border:none;cursor:pointer;transition:transform .2s}
-    .table-card .tc-add:hover{transform:scale(1.1)}
-    .table-card .tc-add i{font-size:14px}
-    .table-card .tc-qty{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:700;font-size:12px;flex-shrink:0;margin-left:auto;align-self:center}
-    @media(max-width:767px){
-        .table-grid{grid-template-columns:1fr;max-height:none;overflow:visible}
-        .table-card .tc-img{width:68px;height:68px}
-        .table-card .tc-name{font-size:10.5px}
-    }
-
-    @media(max-width:767px){
-        .cat-scroller-track{animation:none!important}
-        .cat-scroller-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
-        .cat-scroller-wrap::-webkit-scrollbar{display:none}.cat-chip{scroll-snap-align:start}
-        .cat-scroll-arrow{display:none}.cat-scroller-outer{padding:0}
-        .product-card{content-visibility:auto}
-    }
+    /* 表格样式保留（不再使用） */
 
     /* ===== 产品网格列数 ===== */
     #p-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -314,27 +291,40 @@
         #p-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr));}
         #p-grid.cols-8{grid-template-columns:repeat(8,minmax(0,1fr));}
     }
-    /* 手机固定 4 列，小卡片紧凑 */
+    /* 手机：默认 2 列，用户切换 4 列 */
     @media(max-width:767px){
-        #p-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;}
+        #p-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;}
+        #p-grid.mob-4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;}
         #p-grid .product-card{border-radius:10px;}
-        #p-grid .product-card .p-2{padding:6px!important;}
-        #p-grid .product-card h3{font-size:8.5px!important;line-height:1.15!important;min-height:20px;}
-        #p-grid .code-pill{font-size:8px!important;}
-        #p-grid .card-price-split{padding-top:4px;}
+        #p-grid.mob-4 .product-card{border-radius:8px;}
+        #p-grid .product-card .p-2{padding:8px!important;}
+        #p-grid.mob-4 .product-card .p-2{padding:5px!important;}
+        #p-grid .product-card h3{font-size:11px!important;line-height:1.2!important;min-height:26px;}
+        #p-grid.mob-4 .product-card h3{font-size:8px!important;line-height:1.15!important;min-height:18px;}
+        #p-grid .code-pill{font-size:9.5px!important;}
+        #p-grid.mob-4 .code-pill{font-size:7.5px!important;}
+        #p-grid .card-price-split{padding-top:6px;}
+        #p-grid.mob-4 .card-price-split{padding-top:4px;}
         #p-grid .card-price-col{padding:0 2px;}
-        #p-grid .card-price-label{font-size:6.5px!important;margin-bottom:1px;}
-        #p-grid .card-price-value{font-size:9.5px!important;}
-        #p-grid .card-add-btn{width:24px;height:24px;top:4px;right:4px;}
-        #p-grid .card-add-btn i{font-size:12px;}
-        #p-grid .product-card .absolute.top-2.left-2{top:4px!important;left:4px!important;font-size:6.5px!important;padding:1px 4px!important;}
-        #p-grid .product-card .discount-badge{font-size:7px!important;padding:1px 4px!important;}
+        #p-grid .card-price-label{font-size:7px!important;margin-bottom:2px;}
+        #p-grid.mob-4 .card-price-label{font-size:6px!important;margin-bottom:1px;}
+        #p-grid .card-price-value{font-size:12px!important;}
+        #p-grid.mob-4 .card-price-value{font-size:9px!important;}
+        #p-grid .card-add-btn{width:28px;height:28px;top:6px;right:6px;}
+        #p-grid.mob-4 .card-add-btn{width:22px;height:22px;top:4px;right:4px;}
+        #p-grid .card-add-btn i{font-size:14px;}
+        #p-grid.mob-4 .card-add-btn i{font-size:11px;}
+        #p-grid .product-card .absolute.top-2.left-2{top:6px!important;left:6px!important;font-size:7.5px!important;padding:1px 5px!important;}
+        #p-grid.mob-4 .product-card .absolute.top-2.left-2{top:4px!important;left:4px!important;font-size:6px!important;padding:1px 3px!important;}
+        #p-grid .discount-badge{font-size:8px!important;padding:2px 4px!important;bottom:5px;left:5px;}
+        #p-grid.mob-4 .discount-badge{font-size:6px!important;padding:1px 3px!important;bottom:3px;left:3px;}
+        /* 手机 AGOTADO 徽章按卡片尺寸缩放 */
+        #p-grid .agotado-badge{border-width:2px!important;font-size:13px!important;padding:2px 10px!important;border-radius:6px!important;}
+        #p-grid.mob-4 .agotado-badge{border-width:1.5px!important;font-size:8px!important;padding:1px 5px!important;border-radius:4px!important;}
     }
 
     /* 折扣徽章 */
     .discount-badge{position:absolute;bottom:6px;left:6px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:800;font-size:11px;line-height:1;padding:4px 6px;border-radius:6px;box-shadow:0 3px 10px rgba(217,119,6,.35);z-index:10;letter-spacing:.02em}
-    .discount-badge.b30{background:linear-gradient(135deg,#f97316,#ea580c)}
-    .discount-badge.b40{background:linear-gradient(135deg,#e11d48,#be123c)}
 
     /* ===== 圣诞老人 UI ===== */
     #santaFloat{position:fixed;left:10px;bottom:14px;z-index:45;cursor:pointer;user-select:none;transition:transform .25s ease;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -346,15 +336,16 @@
     #santaSnow .flake{position:absolute;top:-10px;color:#fff;opacity:.7;font-size:12px;animation:flakeFall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.8)}
     @keyframes flakeFall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(105vh) rotate(360deg)}}
     @media(max-width:640px){#santaFloat .santa-emoji{font-size:30px}#santaFloat .santa-label{font-size:6.5px;padding:1px 5px}}
-    #santaBanner{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#14532d 0%,#166534 35%,#b91c1c 85%,#7f1d1d 100%);color:#fff;padding:18px 20px;margin:14px 0 0;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 10px 30px rgba(22,101,52,.25)}
-    #santaBanner .sb-emoji{font-size:40px;animation:santaBob 2.4s ease-in-out infinite;flex-shrink:0}
-    #santaBanner h4{font-size:15px;font-weight:900;letter-spacing:.01em;line-height:1.15;margin:0}
-    #santaBanner p{font-size:11px;color:#fecaca;margin:2px 0 0;font-weight:600;letter-spacing:.03em}
-    #santaBanner .sb-arrow{margin-left:auto;font-size:20px;opacity:.8}
-    #santaBanner::after{content:'❄';position:absolute;right:70px;top:-12px;font-size:70px;opacity:.12;transform:rotate(15deg)}
+
+    /* 手机主页隐藏页头控制区（货币 + 购物车），仅目录页显示 */
+    @media(max-width:767px){
+        body.view-home #h-ctrls{display:none!important}
+        body.view-home #tasaBar{display:none!important}
+        body.view-home #h-social{display:none!important}
+    }
 </style>
 </head>
-<body>
+<body class="view-home">
 
 <div id="imagePreview" class="image-preview-overlay" onclick="closeImagePreview()">
     <button class="close-preview" onclick="event.stopPropagation(); closeImagePreview();"><i class="ph-bold ph-x"></i></button>
@@ -404,7 +395,7 @@
                 <img src="https://pub-db6d95a9369746c6ae9e956ab6f6ebe7.r2.dev/logo%20pv.png" class="w-full h-full object-cover">
             </div>
             <div class="logo-text leading-tight">
-                <h1 class="brand-title text-sm sm:text-lg leading-none">Electroluz PV</h1>
+                <h1 class="brand-title f-title text-base sm:text-lg leading-none">Electroluz PV</h1>
                 <p class="text-slate-500 text-[5px] sm:text-[7px] font-black tracking-[0.1em] uppercase leading-none mt-0.5">ILUMINACIÓN • FERRETERÍA • ELECTRÓNICA</p>
             </div>
         </div>
@@ -456,9 +447,14 @@
                 <div class="flex items-center gap-1 shrink-0 ml-auto">
                     <button class="price-sort-btn" onclick="setPriceSort('asc')" title="Menor precio">↑</button>
                     <button class="price-sort-btn" onclick="setPriceSort('desc')" title="Mayor precio">↓</button>
-                    <button id="col-5" class="col-btn active" onclick="setGridCols(5)" title="5列">5</button>
-                    <button id="col-6" class="col-btn" onclick="setGridCols(6)" title="6列">6</button>
-                    <button id="col-8" class="col-btn" onclick="setGridCols(8)" title="8列">8</button>
+                    <!-- 视图方块按钮：手机 2/4，桌面 5/6/8 -->
+                    <div id="viewBlocks" class="flex items-center gap-1">
+                        <button class="col-btn mob-only" data-cols="2" onclick="setMobCols(2)" title="2 por fila"><span class="grid-ico"><span></span><span></span><span></span><span></span></span></button>
+                        <button class="col-btn mob-only" data-cols="4" onclick="setMobCols(4)" title="4 por fila"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
+                        <button id="col-5" class="col-btn desk-only active" data-cols="5" onclick="setGridCols(5)" title="5列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
+                        <button id="col-6" class="col-btn desk-only" data-cols="6" onclick="setGridCols(6)" title="6列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
+                        <button id="col-8" class="col-btn desk-only" data-cols="8" onclick="setGridCols(8)" title="8列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -489,18 +485,6 @@
                 <p class="text-slate-900 font-bold text-sm">Sede Central • La Candelaria</p>
                 <p class="text-blue-600 text-[10px] font-bold uppercase tracking-widest mt-0.5">Ventas al Mayor y Detal</p>
             </div>
-        </div>
-    </section>
-
-    <!-- 圣诞老人横幅 -->
-    <section class="max-w-7xl mx-auto px-4 pb-4">
-        <div id="santaBanner" onclick="filterCategory('navidad');setView('catalog');">
-            <span class="sb-emoji">🎅</span>
-            <div>
-                <h4>¡Llegó la magia de la Navidad!</h4>
-                <p>🎄 Luces, árboles y adornos · Precios especiales por temporada</p>
-            </div>
-            <i class="ph-bold ph-arrow-right sb-arrow"></i>
         </div>
     </section>
 
@@ -815,6 +799,7 @@
         page:1,priceSort:'',loading:false,loadError:false,
         viewMode:'grid',
         gridCols:5,
+        mobCols:2,
         hideAgotado:false
     };
 
@@ -830,14 +815,12 @@
         const cat = normalize((p.l1||'')+' '+(p.l2||'')+' '+(p.l3||''));
         return cat.includes('juguete');
     }
-    // 根据数量计算 Juguete 折扣（返回 0/0.2/0.3/0.4）
     function getJugueteDiscount(qty){
         if(qty>=6)return 0.40;
         if(qty>=3)return 0.30;
         if(qty>=1)return 0.20;
         return 0;
     }
-    // 计算产品某数量的单价（USD），Juguete 用折扣价，其它沿用原逻辑
     function getUnitPrice(p,qty){
         let base;
         if(qty>=6)base=p.pm;
@@ -850,7 +833,6 @@
     }
 
     function getPerPage(){
-        if(window.innerWidth<768){return 24;}
         return 24;
     }
 
@@ -975,6 +957,16 @@
         renderProductGrid();
     }
 
+    function setMobCols(n){
+        s.mobCols=n;
+        const grid=$('p-grid');
+        if(grid)grid.classList.toggle('mob-4',n===4);
+        document.querySelectorAll('.col-btn.mob-only').forEach(b=>{
+            b.classList.toggle('active',parseInt(b.dataset.cols)===n);
+        });
+        renderProductGrid();
+    }
+
     function toggleHideAgotado(){
         s.hideAgotado=!s.hideAgotado;
         const btn=$('hide-agotado');
@@ -989,7 +981,6 @@
     }
 
     function setViewMode(mode){
-        // 已取消表格视图，保持画册
         s.viewMode='grid';
         const grid=document.getElementById('p-grid');
         const tableWrap=document.getElementById('p-table-wrap');
@@ -1321,7 +1312,7 @@
             const juguete=isJuguete(p);
             return `<div class="product-card bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm overflow-hidden relative flex flex-col ${isAgotado?'opacity-75':''}">
                 ${isAgotado
-                    ?`<div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center pointer-events-none"><span class="border-4 border-rose-500 text-rose-500 font-black text-xl px-4 py-1 rounded-lg transform -rotate-12 tracking-widest bg-white/90">AGOTADO</span></div>`
+                    ?`<div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center pointer-events-none"><span class="agotado-badge border-4 border-rose-500 text-rose-500 font-black text-xl px-4 py-1 rounded-lg transform -rotate-12 tracking-widest bg-white/90">AGOTADO</span></div>`
                     :`<button class="card-add-btn" onclick="event.stopPropagation();openM('${p.id}')"><i class="ph-bold ph-plus"></i></button>`
                 }
                 <div class="relative aspect-square bg-slate-50 overflow-hidden" onclick="openM('${p.id}')">
@@ -1344,7 +1335,6 @@
             </div>`;
         }).join('');
 
-        // 数字分页
         if(pagination){
             pagination.classList.remove('hidden');
             const maxVisible=5;
@@ -1396,14 +1386,15 @@
 
     function setView(view){
         s.v=view;
-        const home=$('v-home'),homeBot=$('v-home-bot'),cat=$('v-cat'),searchBar=$('catalogSearchBar'),header=$('mainHeader'),ctrls=$('h-ctrls'),santa=$('santaFloat');
+        const home=$('v-home'),homeBot=$('v-home-bot'),cat=$('v-cat'),searchBar=$('catalogSearchBar'),ctrls=$('h-ctrls'),santa=$('santaFloat');
         if(view==='home'){
             if(home)home.classList.remove('hidden');
             if(homeBot)homeBot.classList.remove('hidden');
             if(cat)cat.classList.add('hidden');
             if(searchBar)searchBar.classList.add('hidden');
-            if(ctrls)ctrls.classList.remove('hidden');
+            if(ctrls)ctrls.classList.add('hidden'); // 主页隐藏购物车/货币（桌面也按原逻辑，手机更严）
             if(santa)santa.style.display='flex';
+            document.body.classList.add('view-home');
             window.scrollTo({top:0,behavior:'smooth'});
         }else{
             if(home)home.classList.add('hidden');
@@ -1412,6 +1403,7 @@
             if(searchBar)searchBar.classList.remove('hidden');
             if(ctrls)ctrls.classList.remove('hidden');
             if(santa)santa.style.display='flex';
+            document.body.classList.remove('view-home');
             renderCatalog();
         }
     }
@@ -1435,7 +1427,6 @@
         const agotadoLayer=$('m-agotado-layer');
         if(agotadoLayer)agotadoLayer.classList.toggle('hidden',p.stock>0);
 
-        // 分类标签
         const catTag=$('m-category-tag');
         if(catTag){
             let html='';
@@ -1717,7 +1708,16 @@
         if(qNuevo)qNuevo.classList.remove('act');
         const hdrCtrls=$('h-ctrls');
         if(hdrCtrls)hdrCtrls.classList.remove('hidden');
+        // 初始化视图：手机 2 列/4 列按钮，桌面 5/6/8
+        const grid=$('p-grid');
+        if(grid)grid.classList.remove('mob-4');
+        document.querySelectorAll('.col-btn.mob-only').forEach(b=>{
+            b.classList.toggle('active',parseInt(b.dataset.cols)===s.mobCols);
+        });
         setGridCols(5);
+        // 初始是主页，按 view-home 隐藏控制区
+        document.body.classList.add('view-home');
+        if(hdrCtrls)hdrCtrls.classList.add('hidden');
         fetchCSV();
     });
 </script>
