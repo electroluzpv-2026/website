@@ -98,7 +98,6 @@
 
     @media(max-width:640px){
         .header-mobile-compact{padding-top:6px!important;padding-bottom:6px!important}
-        /* 店名字体放大 + 主题字体 */
         .header-mobile-compact .logo-text h1{font-size:1.05rem!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.02em!important}
         .header-mobile-compact .logo-text p{font-size:.5rem!important;letter-spacing:.06em!important}
         .header-mobile-compact .logo-icon{width:34px!important;height:34px!important;border-radius:10px!important}
@@ -148,63 +147,67 @@
 
     .price-sort-btn{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1}
     .price-sort-btn:hover{background:#e2e8f0}.price-sort-btn.active{background:#2563eb;border-color:#2563eb;color:#fff}
-    /* 视图方块按钮 */
-    .col-btn{padding:3px;width:28px;height:28px;border-radius:8px;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-    .col-btn:hover{background:#e2e8f0}
-    .col-btn.active{background:#cb0e4c;border-color:#cb0e4c;color:#fff}
-    .col-btn svg{width:16px;height:16px}
-    .col-btn .grid-ico{display:grid;gap:1px;width:14px;height:14px}
-    .col-btn .grid-ico span{background:currentColor;border-radius:1px}
-    .col-btn[data-cols="2"] .grid-ico{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
-    .col-btn[data-cols="4"] .grid-ico{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
-    .col-btn[data-cols="5"] .grid-ico{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr)}
-    .col-btn[data-cols="6"] .grid-ico{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
-    .col-btn[data-cols="8"] .grid-ico{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(2,1fr)}
-    .hide-agotado-btn{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#fff;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:4px}
+
+    /* 单一视图方块按钮 */
+    .view-cycle-btn{padding:4px;width:34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+    .view-cycle-btn:hover{background:#f8fafc;border-color:#cb0e4c;color:#cb0e4c;transform:translateY(-1px)}
+    .view-cycle-btn:active{transform:scale(.95)}
+    .view-cycle-btn .grid-ico{display:grid;gap:1.5px;width:16px;height:16px}
+    .view-cycle-btn .grid-ico span{background:currentColor;border-radius:1px}
+    .view-cycle-btn[data-cols="2"] .grid-ico{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+    .view-cycle-btn[data-cols="4"] .grid-ico{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+    .view-cycle-btn[data-cols="5"] .grid-ico{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr)}
+    .view-cycle-btn[data-cols="6"] .grid-ico{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
+    .view-cycle-btn[data-cols="8"] .grid-ico{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(2,1fr)}
+
+    .hide-agotado-btn{padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:5px}
     .hide-agotado-btn:hover{background:#f1f5f9}.hide-agotado-btn.active{background:#0f172a;border-color:#0f172a;color:#fff}
 
     .modal-currency-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .tasa-warning{color:#f87171!important;animation:blink-warning 1s ease-in-out infinite}@keyframes blink-warning{0%,100%{opacity:1}50%{opacity:.4}}
     .retry-btn{background:#3b82f6;color:#fff;padding:6px 18px;border-radius:12px;font-weight:600;font-size:12px;border:none;cursor:pointer;transition:background .2s}.retry-btn:hover{background:#2563eb}
 
-    .search-wrapper{position:relative;flex:1;min-width:100px;max-width:420px}
-    .search-wrapper .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:16px;transition:color .3s ease;pointer-events:none;z-index:2}
+    /* 搜索框（电脑端更舒展） */
+    .search-wrapper{position:relative;flex:1;min-width:160px;max-width:520px}
+    .search-wrapper .search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:17px;transition:color .3s ease;pointer-events:none;z-index:2}
     .search-wrapper:focus-within .search-icon{color:#cb0e4c}
-    .search-input-modern{width:100%;background:#fff;border:2px solid #e8ecf1;border-radius:14px;padding:9px 36px 9px 38px;font-size:13px;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;color:#0f172a;transition:all .3s cubic-bezier(.4,0,.2,1);outline:none;box-shadow:0 2px 8px rgba(0,0,0,.03);letter-spacing:.01em}
+    .search-input-modern{width:100%;background:#fff;border:2px solid #e8ecf1;border-radius:14px;padding:10px 40px 10px 42px;font-size:13.5px;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;color:#0f172a;transition:all .3s cubic-bezier(.4,0,.2,1);outline:none;box-shadow:0 2px 8px rgba(0,0,0,.03);letter-spacing:.01em;height:44px}
     .search-input-modern::placeholder{color:#a8b3c7;font-weight:400;letter-spacing:.01em}
-    .search-input-modern:hover{border-color:#cdd5e0;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+    .search-input-modern:hover{border-color:#cdd5e0;box-shadow:0 4px 12px rgba(0,0,0,.05)}
     .search-input-modern:focus{border-color:#cb0e4c;box-shadow:0 4px 20px rgba(203,14,76,.12),0 0 0 4px rgba(203,14,76,.06);background:#fff}
-    .search-clear-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#f1f4f9;border:none;color:#94a3b8;display:none;align-items:center;justify-content:center;cursor:pointer;transition:all .2s ease;font-size:12px;z-index:2}
+    .search-clear-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#f1f4f9;border:none;color:#94a3b8;display:none;align-items:center;justify-content:center;cursor:pointer;transition:all .2s ease;font-size:12px;z-index:2}
     .search-clear-btn:hover{background:#e2e8f0;color:#475569}.search-clear-btn.visible{display:flex}
 
-    .icon-frost{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:rgba(248,250,252,.95);backdrop-filter:blur(8px);border:1px solid rgba(203,213,225,.5);box-shadow:0 2px 8px rgba(0,0,0,.04);color:#1e293b;flex-shrink:0;transition:all .25s ease;cursor:pointer}
+    .icon-frost{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(248,250,252,.95);backdrop-filter:blur(8px);border:1px solid rgba(203,213,225,.5);box-shadow:0 2px 8px rgba(0,0,0,.04);color:#1e293b;flex-shrink:0;transition:all .25s ease;cursor:pointer}
     .icon-frost:hover{background:#fff;border-color:#cb0e4c;box-shadow:0 4px 16px rgba(203,14,76,.12);transform:scale(1.02)}.icon-frost:active{transform:scale(.96)}
     .icon-frost i{font-size:18px;color:#1e293b;transition:color .2s}.icon-frost:hover i{color:#cb0e4c}
 
-    .quick-tag{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:.03em;border:1px solid #e2e8f0;background:#fff;color:#64748b;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+    .quick-tag{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:12px;font-size:11.5px;font-weight:600;letter-spacing:.03em;border:1px solid #e2e8f0;background:#fff;color:#64748b;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;height:34px}
     .quick-tag i{font-size:13px}
     .quick-tag.oferta{color:#e11d48;border-color:#fecdd3;background:linear-gradient(135deg,#fff1f2,#ffe4e6)}
     .quick-tag.oferta:hover,.quick-tag.oferta.act{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;border-color:#e11d48;box-shadow:0 4px 14px rgba(225,29,72,.25)}
     .quick-tag.nuevo{color:#047857;border-color:#a7f3d0;background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
     .quick-tag.nuevo:hover,.quick-tag.nuevo.act{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.25)}
-    @media(max-width:640px){
-        .icon-frost{width:34px;height:34px;border-radius:10px}.icon-frost i{font-size:16px}
-        .search-input-modern{padding:8px 32px 8px 34px;font-size:12px;border-radius:12px}
-        .search-wrapper .search-icon{left:10px;font-size:14px}.search-wrapper{min-width:80px}
-        .search-clear-btn{width:20px;height:20px;font-size:10px;right:6px}
-        .quick-tag{padding:6px 9px;font-size:10px;border-radius:10px;gap:3px}.quick-tag i{font-size:11px}
-    }
+
+    /* 电脑端搜索栏布局 */
+    #catalogSearchBar .search-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    #catalogSearchBar .search-left{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+    #catalogSearchBar .search-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
 
     /* 手机搜索栏：整行拉长 */
     @media(max-width:640px){
-        #catalogSearchBar .search-row{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-        #catalogSearchBar .search-top-row{display:flex;align-items:center;gap:8px}
-        #catalogSearchBar .search-top-row .search-wrapper{flex:1 1 auto;max-width:none;min-width:0;width:auto}
+        #catalogSearchBar .search-row{flex-direction:column;align-items:stretch;gap:8px}
+        #catalogSearchBar .search-left{flex:1 1 auto;width:100%}
+        #catalogSearchBar .search-left .search-wrapper{flex:1 1 auto;max-width:none;min-width:0;width:auto}
         #catalogSearchBar .search-input-modern{width:100%;padding:11px 36px 11px 38px;font-size:14px;height:44px}
         #catalogSearchBar .search-wrapper .search-icon{left:12px;font-size:17px}
         #catalogSearchBar .search-clear-btn{width:24px;height:24px;font-size:12px;right:8px}
-        #catalogSearchBar .search-tools-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px}
-        #catalogSearchBar .search-tools-row::-webkit-scrollbar{display:none}
+        #catalogSearchBar .search-right{width:100%;overflow-x:auto;padding-bottom:2px;flex-wrap:nowrap;margin-left:0}
+        #catalogSearchBar .search-right::-webkit-scrollbar{display:none}
+        .icon-frost{width:34px;height:34px;border-radius:10px}.icon-frost i{font-size:16px}
+        .quick-tag{padding:6px 10px;font-size:10.5px;border-radius:10px;gap:4px;height:32px}.quick-tag i{font-size:11px}
+        .hide-agotado-btn{padding:6px 10px;font-size:10.5px;height:32px}
+        .view-cycle-btn{width:32px;height:32px;border-radius:9px}
     }
 
     /* 分类滚动条 */
@@ -274,12 +277,28 @@
     #v-home .hero-glow-2{position:absolute;top:30%;right:-20%;width:600px;height:600px;border-radius:50%;background:rgba(59,130,246,.10);filter:blur(150px);pointer-events:none}
     #v-home .hero-glow-3{position:absolute;bottom:-10%;left:20%;width:400px;height:400px;border-radius:50%;background:rgba(147,51,234,.08);filter:blur(100px);pointer-events:none}
 
-    .cashea-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:2px solid #FACC15;color:#A16207;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10px;box-shadow:0 0 16px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.6);animation:casheaPulse 2.5s ease-in-out infinite}
-    .cashea-badge i{color:#EAB308;font-size:13px}
-    @keyframes casheaPulse{0%,100%{box-shadow:0 0 16px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 24px rgba(250,204,21,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
-    .cashea-highlight{background:linear-gradient(90deg,#FACC15 0%,#EAB308 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;text-shadow:0 0 14px rgba(250,204,21,.4)}
+    /* ===== Cashea 亮黄色体系 ===== */
+    .cashea-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:#FACC15;border:2px solid #EAB308;color:#1e293b;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10px;box-shadow:0 0 20px rgba(250,204,21,.55),inset 0 1px 0 rgba(255,255,255,.7);animation:casheaPulse 2.5s ease-in-out infinite}
+    .cashea-badge i{color:#1e293b;font-size:13px}
+    @keyframes casheaPulse{0%,100%{box-shadow:0 0 20px rgba(250,204,21,.55),inset 0 1px 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 32px rgba(250,204,21,.85),inset 0 1px 0 rgba(255,255,255,.7)}}
+    .cashea-highlight{background:linear-gradient(90deg,#FACC15 0%,#EAB308 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;text-shadow:0 0 14px rgba(250,204,21,.4)}
 
-    /* 表格样式保留（不再使用） */
+    /* Cashea Nivel 6 横幅 */
+    .cashea-n6-banner{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(120deg,#FEF9C3 0%,#FACC15 45%,#EAB308 100%);border:2px solid #EAB308;box-shadow:0 12px 32px rgba(234,179,8,.28);padding:20px 22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+    .cashea-n6-banner:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(234,179,8,.38)}
+    .cashea-n6-banner .n6-icon{width:54px;height:54px;border-radius:16px;background:#1e293b;color:#FACC15;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;box-shadow:0 6px 16px rgba(30,41,59,.25)}
+    .cashea-n6-banner .n6-pill{display:inline-flex;align-items:center;gap:5px;background:#1e293b;color:#FACC15;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:800;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+    .cashea-n6-banner h4{font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:900;font-size:17px;color:#1e293b;line-height:1.15;margin:0}
+    .cashea-n6-banner p{font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:600;font-size:12px;color:#713f12;margin:4px 0 0;line-height:1.4}
+    .cashea-n6-banner .n6-0{font-weight:900;font-size:20px;color:#1e293b;letter-spacing:-.02em}
+    .cashea-n6-banner .n6-deco{position:absolute;right:-18px;bottom:-28px;font-size:120px;opacity:.16;transform:rotate(-12deg);pointer-events:none}
+    @media(max-width:640px){
+        .cashea-n6-banner{padding:16px;gap:12px;border-radius:18px}
+        .cashea-n6-banner .n6-icon{width:44px;height:44px;font-size:22px;border-radius:13px}
+        .cashea-n6-banner h4{font-size:14px}
+        .cashea-n6-banner p{font-size:11px}
+        .cashea-n6-banner .n6-0{font-size:16px}
+    }
 
     /* ===== 产品网格列数 ===== */
     #p-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -318,12 +337,10 @@
         #p-grid.mob-4 .product-card .absolute.top-2.left-2{top:4px!important;left:4px!important;font-size:6px!important;padding:1px 3px!important;}
         #p-grid .discount-badge{font-size:8px!important;padding:2px 4px!important;bottom:5px;left:5px;}
         #p-grid.mob-4 .discount-badge{font-size:6px!important;padding:1px 3px!important;bottom:3px;left:3px;}
-        /* 手机 AGOTADO 徽章按卡片尺寸缩放 */
         #p-grid .agotado-badge{border-width:2px!important;font-size:13px!important;padding:2px 10px!important;border-radius:6px!important;}
         #p-grid.mob-4 .agotado-badge{border-width:1.5px!important;font-size:8px!important;padding:1px 5px!important;border-radius:4px!important;}
     }
 
-    /* 折扣徽章 */
     .discount-badge{position:absolute;bottom:6px;left:6px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:800;font-size:11px;line-height:1;padding:4px 6px;border-radius:6px;box-shadow:0 3px 10px rgba(217,119,6,.35);z-index:10;letter-spacing:.02em}
 
     /* ===== 圣诞老人 UI ===== */
@@ -337,7 +354,7 @@
     @keyframes flakeFall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(105vh) rotate(360deg)}}
     @media(max-width:640px){#santaFloat .santa-emoji{font-size:30px}#santaFloat .santa-label{font-size:6.5px;padding:1px 5px}}
 
-    /* 手机主页隐藏页头控制区（货币 + 购物车），仅目录页显示 */
+    /* 手机主页隐藏页头控制区 */
     @media(max-width:767px){
         body.view-home #h-ctrls{display:none!important}
         body.view-home #tasaBar{display:none!important}
@@ -429,32 +446,26 @@
         </div>
     </div>
 
-    <!-- 搜索栏：手机整行拉长 -->
+    <!-- 搜索栏：电脑舒展、手机整行拉长、单一视图切换按钮 -->
     <div id="catalogSearchBar" class="hidden bg-white border-t border-slate-200">
-        <div class="max-w-[1400px] mx-auto px-3 py-2 search-row">
-            <div class="search-top-row flex items-center gap-2 flex-wrap">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-2.5 search-row">
+            <div class="search-left">
                 <button onclick="openMenu()" class="icon-frost" aria-label="Abrir menú"><i class="ph-bold ph-list"></i></button>
                 <div class="search-wrapper">
                     <i class="ph-bold ph-magnifying-glass search-icon"></i>
-                    <input type="text" id="s-input" placeholder="Buscar producto..." oninput="debouncedSearch(this.value)" class="search-input-modern" autocomplete="off">
+                    <input type="text" id="s-input" placeholder="Buscar por código, nombre o marca..." oninput="debouncedSearch(this.value)" class="search-input-modern" autocomplete="off">
                     <button id="s-clear" class="search-clear-btn" onclick="clrSearch()"><i class="ph-bold ph-x"></i></button>
                 </div>
             </div>
-            <div class="search-tools-row flex items-center gap-1.5 flex-wrap">
+            <div class="search-right">
                 <button id="qt-oferta" class="quick-tag oferta" onclick="quickTag('oferta')" title="Ver productos en oferta"><i class="ph-fill ph-fire"></i> Oferta</button>
                 <button id="qt-nuevo" class="quick-tag nuevo" onclick="quickTag('nuevo')" title="Ver productos nuevos"><i class="ph-fill ph-sparkle"></i> Nuevo</button>
                 <button id="hide-agotado" class="hide-agotado-btn" onclick="toggleHideAgotado()" title="Ocultar productos agotados"><i class="ph-bold ph-eye-slash"></i> Ocultar agotados</button>
-                <div class="flex items-center gap-1 shrink-0 ml-auto">
+                <div class="flex items-center gap-1.5 shrink-0">
                     <button class="price-sort-btn" onclick="setPriceSort('asc')" title="Menor precio">↑</button>
                     <button class="price-sort-btn" onclick="setPriceSort('desc')" title="Mayor precio">↓</button>
-                    <!-- 视图方块按钮：手机 2/4，桌面 5/6/8 -->
-                    <div id="viewBlocks" class="flex items-center gap-1">
-                        <button class="col-btn mob-only" data-cols="2" onclick="setMobCols(2)" title="2 por fila"><span class="grid-ico"><span></span><span></span><span></span><span></span></span></button>
-                        <button class="col-btn mob-only" data-cols="4" onclick="setMobCols(4)" title="4 por fila"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
-                        <button id="col-5" class="col-btn desk-only active" data-cols="5" onclick="setGridCols(5)" title="5列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
-                        <button id="col-6" class="col-btn desk-only" data-cols="6" onclick="setGridCols(6)" title="6列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
-                        <button id="col-8" class="col-btn desk-only" data-cols="8" onclick="setGridCols(8)" title="8列"><span class="grid-ico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
-                    </div>
+                    <!-- 单一视图切换按钮 -->
+                    <button id="viewCycleBtn" class="view-cycle-btn" onclick="cycleViewCols()" title="Cambiar vista"><span class="grid-ico" id="viewCycleIco"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
                 </div>
             </div>
         </div>
@@ -485,6 +496,20 @@
                 <p class="text-slate-900 font-bold text-sm">Sede Central • La Candelaria</p>
                 <p class="text-blue-600 text-[10px] font-bold uppercase tracking-widest mt-0.5">Ventas al Mayor y Detal</p>
             </div>
+        </div>
+    </section>
+
+    <!-- ===== Cashea Nivel 6 亮黄色提示 ===== -->
+    <section class="max-w-7xl mx-auto px-4 pb-6">
+        <div class="cashea-n6-banner" onclick="window.open('https://www.instagram.com/electroluzpv','_blank')" title="Más información sobre Cashea Nivel 6">
+            <div class="n6-icon"><i class="ph-fill ph-crown"></i></div>
+            <div class="flex-1 min-w-0">
+                <span class="n6-pill"><i class="ph-fill ph-star"></i> Cashea Nivel 6</span>
+                <h4>¡Nuevo beneficio! <span class="n6-0">0% inicial</span> para clientes Nivel 6</h4>
+                <p>0% inicial para los clientes nivel 6 de Cashea · ¡Llévate el producto sin pagar inicial!</p>
+            </div>
+            <i class="ph-bold ph-arrow-right text-2xl text-slate-800 shrink-0"></i>
+            <span class="n6-deco">👑</span>
         </div>
     </section>
 
@@ -797,7 +822,6 @@
         cur:'USD',modalCur:'USD',mod:null,
         del:'nacional',pay:'pago_movil_bs',
         page:1,priceSort:'',loading:false,loadError:false,
-        viewMode:'grid',
         gridCols:5,
         mobCols:2,
         hideAgotado:false
@@ -810,7 +834,7 @@
 
     const $=id=>document.getElementById(id);
 
-    // Juguete 折扣检测：分类标签含 Juguete
+    // Juguete 折扣
     function isJuguete(p){
         const cat = normalize((p.l1||'')+' '+(p.l2||'')+' '+(p.l3||''));
         return cat.includes('juguete');
@@ -832,9 +856,7 @@
         return base;
     }
 
-    function getPerPage(){
-        return 24;
-    }
+    function getPerPage(){return 24;}
 
     function toast(message,isError=false){
         const el=$('toast');if(!el)return;
@@ -943,27 +965,50 @@
         renderProductGrid();
     }
 
-    function setGridCols(n){
-        s.gridCols=n;
-        const grid=$('p-grid');
-        if(grid){
-            grid.classList.remove('cols-5','cols-6','cols-8');
-            grid.classList.add('cols-'+n);
+    // ===== 单一视图按钮：桌面 5→6→8；手机 2→4 =====
+    function updateViewCycleButton(){
+        const btn=$('viewCycleBtn');
+        if(!btn)return;
+        const isMob=window.innerWidth<768;
+        const cols=isMob?s.mobCols:s.gridCols;
+        btn.dataset.cols=cols;
+        // 重绘小方块
+        const ico=btn.querySelector('.grid-ico');
+        if(ico){
+            const rows=2;
+            const total=cols*rows;
+            ico.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+            ico.style.gridTemplateRows=`repeat(${rows},1fr)`;
+            let html='';
+            for(let i=0;i<total;i++)html+='<span></span>';
+            ico.innerHTML=html;
         }
-        [5,6,8].forEach(c=>{
-            const b=$('col-'+c);
-            if(b)b.classList.toggle('active',c===n);
-        });
-        renderProductGrid();
+        btn.title=isMob?`Vista ${cols} por fila`:`Vista ${cols} columnas`;
     }
-
-    function setMobCols(n){
-        s.mobCols=n;
+    function applyViewCols(){
         const grid=$('p-grid');
-        if(grid)grid.classList.toggle('mob-4',n===4);
-        document.querySelectorAll('.col-btn.mob-only').forEach(b=>{
-            b.classList.toggle('active',parseInt(b.dataset.cols)===n);
-        });
+        if(!grid)return;
+        const isMob=window.innerWidth<768;
+        if(isMob){
+            grid.classList.remove('cols-5','cols-6','cols-8');
+            grid.classList.toggle('mob-4',s.mobCols===4);
+        }else{
+            grid.classList.remove('mob-4');
+            grid.classList.remove('cols-5','cols-6','cols-8');
+            grid.classList.add('cols-'+s.gridCols);
+        }
+        updateViewCycleButton();
+    }
+    function cycleViewCols(){
+        const isMob=window.innerWidth<768;
+        if(isMob){
+            s.mobCols=s.mobCols===2?4:2;
+        }else{
+            const seq=[5,6,8];
+            const idx=seq.indexOf(s.gridCols);
+            s.gridCols=seq[(idx+1)%seq.length];
+        }
+        applyViewCols();
         renderProductGrid();
     }
 
@@ -976,16 +1021,6 @@
                 ?'<i class="ph-bold ph-eye"></i> Mostrar agotados'
                 :'<i class="ph-bold ph-eye-slash"></i> Ocultar agotados';
         }
-        s.page=1;
-        renderProductGrid();
-    }
-
-    function setViewMode(mode){
-        s.viewMode='grid';
-        const grid=document.getElementById('p-grid');
-        const tableWrap=document.getElementById('p-table-wrap');
-        if(grid)grid.classList.remove('hidden');
-        if(tableWrap)tableWrap.classList.add('hidden');
         s.page=1;
         renderProductGrid();
     }
@@ -1246,14 +1281,9 @@
         renderCatalog();
     }
 
-    // ============ 产品网格（仅画册视图） ============
+    // ============ 产品网格 ============
     function renderProductGrid(){
         const perPage=getPerPage();
-        let baseTotal=0;
-        for(const [id,qty] of Object.entries(s.c)){
-            const p=s.p.find(x=>x.id===id);
-            if(p)baseTotal+=qty*getUnitPrice(p,qty);
-        }
 
         let filtered=s.p.filter(p=>{
             let match=true;
@@ -1361,8 +1391,6 @@
         }
     }
 
-    function renderProductTable(){/* 表格视图已取消 */}
-
     function goPage(page){s.page=page;renderProductGrid();window.scrollTo({top:0,behavior:'smooth'});}
     function clrF(){s.l1='Todo';s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;s.priceSort='';const input=$('s-input');if(input)input.value='';const clear=$('s-clear');if(clear)clear.classList.remove('visible');const qOferta=$('qt-oferta'),qNuevo=$('qt-nuevo');if(qOferta)qOferta.classList.remove('act');if(qNuevo)qNuevo.classList.remove('act');renderProductGrid();}
     function setL1(cat){s.l1=cat;s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;closeMenu();if(s.v!=='catalog')setView('catalog');renderProductGrid();}
@@ -1392,7 +1420,7 @@
             if(homeBot)homeBot.classList.remove('hidden');
             if(cat)cat.classList.add('hidden');
             if(searchBar)searchBar.classList.add('hidden');
-            if(ctrls)ctrls.classList.add('hidden'); // 主页隐藏购物车/货币（桌面也按原逻辑，手机更严）
+            if(ctrls)ctrls.classList.add('hidden');
             if(santa)santa.style.display='flex';
             document.body.classList.add('view-home');
             window.scrollTo({top:0,behavior:'smooth'});
@@ -1404,6 +1432,7 @@
             if(ctrls)ctrls.classList.remove('hidden');
             if(santa)santa.style.display='flex';
             document.body.classList.remove('view-home');
+            applyViewCols();
             renderCatalog();
         }
     }
@@ -1708,17 +1737,14 @@
         if(qNuevo)qNuevo.classList.remove('act');
         const hdrCtrls=$('h-ctrls');
         if(hdrCtrls)hdrCtrls.classList.remove('hidden');
-        // 初始化视图：手机 2 列/4 列按钮，桌面 5/6/8
-        const grid=$('p-grid');
-        if(grid)grid.classList.remove('mob-4');
-        document.querySelectorAll('.col-btn.mob-only').forEach(b=>{
-            b.classList.toggle('active',parseInt(b.dataset.cols)===s.mobCols);
-        });
-        setGridCols(5);
-        // 初始是主页，按 view-home 隐藏控制区
+        applyViewCols();
         document.body.classList.add('view-home');
         if(hdrCtrls)hdrCtrls.classList.add('hidden');
         fetchCSV();
+    });
+
+    window.addEventListener('resize',()=>{
+        applyViewCols();
     });
 </script>
 </body>
