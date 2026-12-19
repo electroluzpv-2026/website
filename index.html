@@ -71,6 +71,7 @@
     .detail-price-card.detal{border-color:#f1f5f9;background:#fafafa}.detail-price-card.detal .title-side{color:#475569}
     .detail-price-card.mayor{border-color:#bfdbfe;background:#eff6ff}.detail-price-card.mayor .title-side{color:#1e40af}.detail-price-card.mayor .price-side{color:#2563eb}
     .detail-price-card.vip{border-color:#fbcfe8;background:#fdf2f8}.detail-price-card.vip .title-side{color:#9d174d}.detail-price-card.vip .price-side{color:#db2777}
+    .detail-price-card.juego{border-color:#fde68a;background:#fffbeb}.detail-price-card.juego .title-side{color:#92400e}.detail-price-card.juego .price-side{color:#d97706}
 
     #drawer{display:flex;flex-direction:column}#drawer .cart-header{flex-shrink:0}#drawer #c-items{flex:1;overflow-y:auto;min-height:0}#drawer .cart-footer{flex-shrink:0;padding:.75rem}
 
@@ -146,6 +147,10 @@
 
     .price-sort-btn{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1}
     .price-sort-btn:hover{background:#e2e8f0}.price-sort-btn.active{background:#2563eb;border-color:#2563eb;color:#fff}
+    .col-btn{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1}
+    .col-btn:hover{background:#e2e8f0}.col-btn.active{background:#cb0e4c;border-color:#cb0e4c;color:#fff}
+    .hide-agotado-btn{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#fff;border:1px solid #e2e8f0;color:#475569;transition:all .2s;cursor:pointer;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:4px}
+    .hide-agotado-btn:hover{background:#f1f5f9}.hide-agotado-btn.active{background:#0f172a;border-color:#0f172a;color:#fff}
 
     .modal-currency-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .tasa-warning{color:#f87171!important;animation:blink-warning 1s ease-in-out infinite}@keyframes blink-warning{0%,100%{opacity:1}50%{opacity:.4}}
@@ -177,6 +182,18 @@
         .search-wrapper .search-icon{left:10px;font-size:14px}.search-wrapper{min-width:80px}
         .search-clear-btn{width:20px;height:20px;font-size:10px;right:6px}
         .quick-tag{padding:6px 9px;font-size:10px;border-radius:10px;gap:3px}.quick-tag i{font-size:11px}
+    }
+
+    /* 手机搜索栏：整行拉长 */
+    @media(max-width:640px){
+        #catalogSearchBar .search-row{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+        #catalogSearchBar .search-top-row{display:flex;align-items:center;gap:8px}
+        #catalogSearchBar .search-top-row .search-wrapper{flex:1 1 auto;max-width:none;min-width:0;width:auto}
+        #catalogSearchBar .search-input-modern{width:100%;padding:11px 36px 11px 38px;font-size:14px;height:44px}
+        #catalogSearchBar .search-wrapper .search-icon{left:12px;font-size:17px}
+        #catalogSearchBar .search-clear-btn{width:24px;height:24px;font-size:12px;right:8px}
+        #catalogSearchBar .search-tools-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px}
+        #catalogSearchBar .search-tools-row::-webkit-scrollbar{display:none}
     }
 
     /* 分类滚动条 */
@@ -251,7 +268,7 @@
     @keyframes casheaPulse{0%,100%{box-shadow:0 0 16px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 24px rgba(250,204,21,.65),inset 0 1px 0 rgba(255,255,255,.6)}}
     .cashea-highlight{background:linear-gradient(90deg,#FACC15 0%,#EAB308 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;text-shadow:0 0 14px rgba(250,204,21,.4)}
 
-    /* 表格视图 */
+    /* 表格视图（保留样式但不再使用） */
     .table-grid{display:grid;grid-template-columns:1fr;gap:10px}
     @media(min-width:768px){.table-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
     .table-card{display:flex;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:box-shadow .2s,transform .2s;cursor:pointer;align-items:stretch}
@@ -286,6 +303,55 @@
         .cat-scroll-arrow{display:none}.cat-scroller-outer{padding:0}
         .product-card{content-visibility:auto}
     }
+
+    /* ===== 产品网格列数 ===== */
+    #p-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    @media(min-width:640px){#p-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+    @media(min-width:768px){#p-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+    @media(min-width:1024px){#p-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+    @media(min-width:1280px){#p-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}}
+    @media(min-width:1024px){
+        #p-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr));}
+        #p-grid.cols-8{grid-template-columns:repeat(8,minmax(0,1fr));}
+    }
+    /* 手机固定 4 列，小卡片紧凑 */
+    @media(max-width:767px){
+        #p-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;}
+        #p-grid .product-card{border-radius:10px;}
+        #p-grid .product-card .p-2{padding:6px!important;}
+        #p-grid .product-card h3{font-size:8.5px!important;line-height:1.15!important;min-height:20px;}
+        #p-grid .code-pill{font-size:8px!important;}
+        #p-grid .card-price-split{padding-top:4px;}
+        #p-grid .card-price-col{padding:0 2px;}
+        #p-grid .card-price-label{font-size:6.5px!important;margin-bottom:1px;}
+        #p-grid .card-price-value{font-size:9.5px!important;}
+        #p-grid .card-add-btn{width:24px;height:24px;top:4px;right:4px;}
+        #p-grid .card-add-btn i{font-size:12px;}
+        #p-grid .product-card .absolute.top-2.left-2{top:4px!important;left:4px!important;font-size:6.5px!important;padding:1px 4px!important;}
+        #p-grid .product-card .discount-badge{font-size:7px!important;padding:1px 4px!important;}
+    }
+
+    /* 折扣徽章 */
+    .discount-badge{position:absolute;bottom:6px;left:6px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-family:'Helvetica Now Text','Helvetica Neue',Inter,Arial,sans-serif;font-weight:800;font-size:11px;line-height:1;padding:4px 6px;border-radius:6px;box-shadow:0 3px 10px rgba(217,119,6,.35);z-index:10;letter-spacing:.02em}
+    .discount-badge.b30{background:linear-gradient(135deg,#f97316,#ea580c)}
+    .discount-badge.b40{background:linear-gradient(135deg,#e11d48,#be123c)}
+
+    /* ===== 圣诞老人 UI ===== */
+    #santaFloat{position:fixed;left:10px;bottom:14px;z-index:45;cursor:pointer;user-select:none;transition:transform .25s ease;display:flex;flex-direction:column;align-items:center;gap:2px}
+    #santaFloat:hover{transform:translateY(-4px) scale(1.05)}
+    #santaFloat .santa-emoji{font-size:38px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));animation:santaBob 2.4s ease-in-out infinite}
+    #santaFloat .santa-label{font-size:8px;font-weight:900;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#dc2626,#15803d);padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+    @keyframes santaBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+    #santaSnow{position:fixed;inset:0;pointer-events:none;z-index:44;overflow:hidden}
+    #santaSnow .flake{position:absolute;top:-10px;color:#fff;opacity:.7;font-size:12px;animation:flakeFall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.8)}
+    @keyframes flakeFall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(105vh) rotate(360deg)}}
+    @media(max-width:640px){#santaFloat .santa-emoji{font-size:30px}#santaFloat .santa-label{font-size:6.5px;padding:1px 5px}}
+    #santaBanner{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#14532d 0%,#166534 35%,#b91c1c 85%,#7f1d1d 100%);color:#fff;padding:18px 20px;margin:14px 0 0;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 10px 30px rgba(22,101,52,.25)}
+    #santaBanner .sb-emoji{font-size:40px;animation:santaBob 2.4s ease-in-out infinite;flex-shrink:0}
+    #santaBanner h4{font-size:15px;font-weight:900;letter-spacing:.01em;line-height:1.15;margin:0}
+    #santaBanner p{font-size:11px;color:#fecaca;margin:2px 0 0;font-weight:600;letter-spacing:.03em}
+    #santaBanner .sb-arrow{margin-left:auto;font-size:20px;opacity:.8}
+    #santaBanner::after{content:'❄';position:absolute;right:70px;top:-12px;font-size:70px;opacity:.12;transform:rotate(15deg)}
 </style>
 </head>
 <body>
@@ -296,6 +362,13 @@
 </div>
 
 <div id="toast" class="hidden"></div>
+
+<!-- ===== 圣诞飘雪 & 圣诞老人 ===== -->
+<div id="santaSnow"></div>
+<div id="santaFloat" onclick="filterCategory('navidad');setView('catalog');" title="¡Especial Navidad!">
+    <span class="santa-emoji">🎅</span>
+    <span class="santa-label">Navidad</span>
+</div>
 
 <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
 <div id="menuDrawer" class="menu-drawer">
@@ -365,21 +438,28 @@
         </div>
     </div>
 
+    <!-- 搜索栏：手机整行拉长 -->
     <div id="catalogSearchBar" class="hidden bg-white border-t border-slate-200">
-        <div class="max-w-[1400px] mx-auto px-3 py-2 flex items-center gap-2 flex-wrap">
-            <button onclick="openMenu()" class="icon-frost" aria-label="Abrir menú"><i class="ph-bold ph-list"></i></button>
-            <div class="search-wrapper">
-                <i class="ph-bold ph-magnifying-glass search-icon"></i>
-                <input type="text" id="s-input" placeholder="Buscar producto..." oninput="debouncedSearch(this.value)" class="search-input-modern" autocomplete="off">
-                <button id="s-clear" class="search-clear-btn" onclick="clrSearch()"><i class="ph-bold ph-x"></i></button>
+        <div class="max-w-[1400px] mx-auto px-3 py-2 search-row">
+            <div class="search-top-row flex items-center gap-2 flex-wrap">
+                <button onclick="openMenu()" class="icon-frost" aria-label="Abrir menú"><i class="ph-bold ph-list"></i></button>
+                <div class="search-wrapper">
+                    <i class="ph-bold ph-magnifying-glass search-icon"></i>
+                    <input type="text" id="s-input" placeholder="Buscar producto..." oninput="debouncedSearch(this.value)" class="search-input-modern" autocomplete="off">
+                    <button id="s-clear" class="search-clear-btn" onclick="clrSearch()"><i class="ph-bold ph-x"></i></button>
+                </div>
             </div>
-            <button id="qt-oferta" class="quick-tag oferta" onclick="quickTag('oferta')" title="Ver productos en oferta"><i class="ph-fill ph-fire"></i> Oferta</button>
-            <button id="qt-nuevo" class="quick-tag nuevo" onclick="quickTag('nuevo')" title="Ver productos nuevos"><i class="ph-fill ph-sparkle"></i> Nuevo</button>
-            <div class="flex items-center gap-1 shrink-0 ml-auto">
-                <button class="price-sort-btn" onclick="setPriceSort('asc')" title="Menor precio">↑</button>
-                <button class="price-sort-btn" onclick="setPriceSort('desc')" title="Mayor precio">↓</button>
-                <button id="view-toggle-grid" class="price-sort-btn active" onclick="setViewMode('grid')" title="Vista catálogo"><i class="ph-bold ph-squares-four"></i></button>
-                <button id="view-toggle-table" class="price-sort-btn" onclick="setViewMode('table')" title="Vista tabla"><i class="ph-bold ph-list-dashes"></i></button>
+            <div class="search-tools-row flex items-center gap-1.5 flex-wrap">
+                <button id="qt-oferta" class="quick-tag oferta" onclick="quickTag('oferta')" title="Ver productos en oferta"><i class="ph-fill ph-fire"></i> Oferta</button>
+                <button id="qt-nuevo" class="quick-tag nuevo" onclick="quickTag('nuevo')" title="Ver productos nuevos"><i class="ph-fill ph-sparkle"></i> Nuevo</button>
+                <button id="hide-agotado" class="hide-agotado-btn" onclick="toggleHideAgotado()" title="Ocultar productos agotados"><i class="ph-bold ph-eye-slash"></i> Ocultar agotados</button>
+                <div class="flex items-center gap-1 shrink-0 ml-auto">
+                    <button class="price-sort-btn" onclick="setPriceSort('asc')" title="Menor precio">↑</button>
+                    <button class="price-sort-btn" onclick="setPriceSort('desc')" title="Mayor precio">↓</button>
+                    <button id="col-5" class="col-btn active" onclick="setGridCols(5)" title="5列">5</button>
+                    <button id="col-6" class="col-btn" onclick="setGridCols(6)" title="6列">6</button>
+                    <button id="col-8" class="col-btn" onclick="setGridCols(8)" title="8列">8</button>
+                </div>
             </div>
         </div>
     </div>
@@ -409,6 +489,18 @@
                 <p class="text-slate-900 font-bold text-sm">Sede Central • La Candelaria</p>
                 <p class="text-blue-600 text-[10px] font-bold uppercase tracking-widest mt-0.5">Ventas al Mayor y Detal</p>
             </div>
+        </div>
+    </section>
+
+    <!-- 圣诞老人横幅 -->
+    <section class="max-w-7xl mx-auto px-4 pb-4">
+        <div id="santaBanner" onclick="filterCategory('navidad');setView('catalog');">
+            <span class="sb-emoji">🎅</span>
+            <div>
+                <h4>¡Llegó la magia de la Navidad!</h4>
+                <p>🎄 Luces, árboles y adornos · Precios especiales por temporada</p>
+            </div>
+            <i class="ph-bold ph-arrow-right sb-arrow"></i>
         </div>
     </section>
 
@@ -545,12 +637,8 @@
 
 <main id="v-cat" class="hidden flex-1 w-full bg-slate-50 p-2 sm:p-4 lg:p-6 pb-24">
     <div class="max-w-[1400px] mx-auto space-y-3">
-        <div id="p-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-4 pt-2">
-            <div class="col-span-full py-20 text-center flex flex-col items-center"><i class="ph-bold ph-spinner-gap animate-spin text-4xl text-blue-500 mb-3"></i><p class="text-slate-500 font-bold f-int text-lg">Cargando...</p></div>
-        </div>
-        <div id="p-table-wrap" class="hidden">
-            <div id="p-table-body" class="table-grid"></div>
-        </div>
+        <div id="p-grid" class="grid gap-2 sm:gap-4 pt-2"></div>
+        <div id="p-table-wrap" class="hidden"></div>
         <div id="pagination" class="hidden flex justify-center items-center mt-6 pb-4"></div>
         <div id="no-res" class="hidden py-16 text-center bg-white rounded-2xl border border-slate-200 shadow-sm"><i class="ph-bold ph-magnifying-glass text-5xl text-slate-300 mb-3"></i><h3 class="text-xl font-black text-slate-800">No se encontraron productos</h3><button onclick="clrF()" class="mt-4 px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-sm transition-colors border border-slate-200">Limpiar Filtros</button></div>
         <div id="load-error" class="hidden py-16 text-center bg-white rounded-2xl border border-rose-200 shadow-sm">
@@ -565,7 +653,7 @@
 <!-- MODAL -->
 <div id="modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-[60] flex items-end sm:items-center justify-center sm:p-4 opacity-0 transition-opacity duration-300" onclick="if(event.target===this)closeM()">
     <div class="bg-white w-full sm:max-w-2xl rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[88vh] transform translate-y-full sm:translate-y-10 transition-transform duration-300 relative overflow-hidden" onclick="event.stopPropagation()">
-        
+
         <div class="relative bg-slate-50 p-6 sm:p-8 flex justify-center items-center h-56 sm:h-64 border-b border-slate-100">
             <button onclick="closeM()" class="absolute top-5 right-5 w-10 h-10 bg-white border border-slate-200 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shadow-sm z-30 flex items-center justify-center"><i class="ph-bold ph-x text-lg"></i></button>
             <img id="m-img" src="" class="max-w-full max-h-full object-contain mix-blend-multiply drop-shadow-md cursor-zoom-in" onclick="openImagePreviewFromModal()">
@@ -573,7 +661,7 @@
                 <div class="border-4 border-rose-600 text-rose-600 font-black text-3xl px-6 py-2 rounded-xl transform -rotate-12 tracking-widest bg-white/90 shadow-2xl">AGOTADO</div>
             </div>
         </div>
-        
+
         <div class="p-6 sm:p-7 flex-1 overflow-y-auto hide-sc bg-white relative">
             <div id="m-category-tag" class="mb-3 flex flex-wrap gap-2"></div>
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -588,11 +676,11 @@
             <h3 id="m-tit" class="text-lg sm:text-xl font-black text-slate-900 leading-tight mb-3 uppercase product-name"></h3>
             <div id="m-low-stock" class="mb-3 hidden"></div>
             <div id="m-info-b" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-5"><p class="text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest flex items-center gap-1"><i class="ph-fill ph-info"></i> Especificaciones</p><p id="m-info" class="text-sm text-slate-700 f-int whitespace-pre-wrap leading-relaxed"></p></div>
-            
+
             <div id="m-price-grid" class="space-y-2 mb-5"></div>
-            
+
             <div id="m-disclaimer" class="text-[10px] text-slate-500 text-center leading-relaxed bg-slate-50 rounded-lg p-2 border border-slate-200 mb-4"><i class="ph-fill ph-info text-slate-400 mr-1"></i> Todas las imágenes son solo de referencia. Colores y empaques pueden variar.</div>
-            
+
             <div id="m-qty-controller" class="flex flex-col gap-3">
                 <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl p-1.5 shadow-inner w-full max-w-[240px] mx-auto h-12">
                     <button onclick="updMQ(-1)" class="w-11 h-full flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-90 transition-all bg-white rounded-xl shadow-sm border border-slate-100"><i class="ph-bold ph-minus"></i></button>
@@ -635,7 +723,7 @@
                 </div>
                 <div class="flex gap-1.5">
                     <button id="p-eusd" onclick="setPay('efectivo_usd')" class="btn-pay hover:bg-slate-50 flex justify-center items-center gap-1 py-1.5"><i class="ph-fill ph-currency-dollar text-sm"></i> Efectivo $</button>
-                    <button id="p-bin" onclick="setPay('binance_usdt')" class="btn-pay hover:bg-slate-50 flex justify-center items-center gap-1 py-1.5"><i class="ph-fill ph-currency-btc text-sm"></i> Binance</button>
+                    <button id="p-bin" onclick="setPay('binance_usdt')" class="btn-pay hover:bg-slate-50 flex justify-center items-center gap-1 py-1.5"><i class="ph-fill ph-currency-bitcoin text-sm"></i> Binance</button>
                 </div>
             </div>
         </div>
@@ -725,7 +813,9 @@
         cur:'USD',modalCur:'USD',mod:null,
         del:'nacional',pay:'pago_movil_bs',
         page:1,priceSort:'',loading:false,loadError:false,
-        viewMode:'grid'
+        viewMode:'grid',
+        gridCols:5,
+        hideAgotado:false
     };
 
     let currentTasa=CONFIG.TASA;
@@ -735,9 +825,33 @@
 
     const $=id=>document.getElementById(id);
 
+    // Juguete 折扣检测：分类标签含 Juguete
+    function isJuguete(p){
+        const cat = normalize((p.l1||'')+' '+(p.l2||'')+' '+(p.l3||''));
+        return cat.includes('juguete');
+    }
+    // 根据数量计算 Juguete 折扣（返回 0/0.2/0.3/0.4）
+    function getJugueteDiscount(qty){
+        if(qty>=6)return 0.40;
+        if(qty>=3)return 0.30;
+        if(qty>=1)return 0.20;
+        return 0;
+    }
+    // 计算产品某数量的单价（USD），Juguete 用折扣价，其它沿用原逻辑
+    function getUnitPrice(p,qty){
+        let base;
+        if(qty>=6)base=p.pm;
+        else base=p.pd;
+        if(isJuguete(p)){
+            const disc=getJugueteDiscount(qty);
+            return round2(base*(1-disc));
+        }
+        return base;
+    }
+
     function getPerPage(){
-        if(window.innerWidth<768){return s.viewMode==='table'?10:22;}
-        return s.viewMode==='table'?10:20;
+        if(window.innerWidth<768){return 24;}
+        return 24;
     }
 
     function toast(message,isError=false){
@@ -847,16 +961,40 @@
         renderProductGrid();
     }
 
+    function setGridCols(n){
+        s.gridCols=n;
+        const grid=$('p-grid');
+        if(grid){
+            grid.classList.remove('cols-5','cols-6','cols-8');
+            grid.classList.add('cols-'+n);
+        }
+        [5,6,8].forEach(c=>{
+            const b=$('col-'+c);
+            if(b)b.classList.toggle('active',c===n);
+        });
+        renderProductGrid();
+    }
+
+    function toggleHideAgotado(){
+        s.hideAgotado=!s.hideAgotado;
+        const btn=$('hide-agotado');
+        if(btn){
+            btn.classList.toggle('active',s.hideAgotado);
+            btn.innerHTML=s.hideAgotado
+                ?'<i class="ph-bold ph-eye"></i> Mostrar agotados'
+                :'<i class="ph-bold ph-eye-slash"></i> Ocultar agotados';
+        }
+        s.page=1;
+        renderProductGrid();
+    }
+
     function setViewMode(mode){
-        s.viewMode=mode;
-        const gridBtn=document.getElementById('view-toggle-grid');
-        const tableBtn=document.getElementById('view-toggle-table');
+        // 已取消表格视图，保持画册
+        s.viewMode='grid';
         const grid=document.getElementById('p-grid');
         const tableWrap=document.getElementById('p-table-wrap');
-        if(gridBtn)gridBtn.classList.toggle('active',mode==='grid');
-        if(tableBtn)tableBtn.classList.toggle('active',mode==='table');
-        if(grid)grid.classList.toggle('hidden',mode!=='grid');
-        if(tableWrap)tableWrap.classList.toggle('hidden',mode!=='table');
+        if(grid)grid.classList.remove('hidden');
+        if(tableWrap)tableWrap.classList.add('hidden');
         s.page=1;
         renderProductGrid();
     }
@@ -1117,34 +1255,36 @@
         renderCatalog();
     }
 
-    // ============ 产品网格 + 表格 ============
+    // ============ 产品网格（仅画册视图） ============
     function renderProductGrid(){
         const perPage=getPerPage();
         let baseTotal=0;
         for(const [id,qty] of Object.entries(s.c)){
             const p=s.p.find(x=>x.id===id);
-            if(p)baseTotal+=qty*(qty>=6?p.pm:p.pd);
+            if(p)baseTotal+=qty*getUnitPrice(p,qty);
         }
 
         let filtered=s.p.filter(p=>{
             let match=true;
+            if(s.hideAgotado)match=p.stock>0;
             if(s.sr){
                 const search=normalize(s.sr);
-                match=normalize(p.id).includes(search)||normalize(p.name).includes(search)||normalize(p.brand).includes(search);
+                match=match&&(normalize(p.id).includes(search)||normalize(p.name).includes(search)||normalize(p.brand).includes(search));
             }else{
-                if(s.l1!=='Todo')match=p.l1===s.l1;
-                if(match&&s.l2)match=p.l2===s.l2;
-                if(match&&s.l3)match=p.l3===s.l3;
+                if(s.l1!=='Todo')match=match&&(p.l1===s.l1);
+                if(match&&s.l2)match=match&&(p.l2===s.l2);
+                if(match&&s.l3)match=match&&(p.l3===s.l3);
             }
             if(match&&s.tg==='oferta')match=p.tag.includes('oferta');
             if(match&&s.tg==='nuevo')match=p.tag.includes('nuevo');
-            if(match&&s.br)match=p.brand===s.br;
+            if(match&&s.br)match=match&&(p.brand===s.br);
             return match;
         });
 
         if(s.sr&&filtered.length===0&&(s.l1!=='Todo'||s.l2||s.l3||s.br||s.tg)){
             const search=normalize(s.sr);
             filtered=s.p.filter(p=>normalize(p.id).includes(search)||normalize(p.name).includes(search)||normalize(p.brand).includes(search));
+            if(s.hideAgotado)filtered=filtered.filter(p=>p.stock>0);
             s.l1='Todo';s.l2='';s.l3='';s.br='';s.tg='';
             const qOferta=$('qt-oferta'),qNuevo=$('qt-nuevo');
             if(qOferta)qOferta.classList.remove('act');
@@ -1160,7 +1300,6 @@
 
         if(filtered.length===0){
             grid.innerHTML='';
-            renderProductTable([]);
             noResults.classList.remove('hidden');
             if(pagination)pagination.classList.add('hidden');
             return;
@@ -1174,12 +1313,12 @@
         const startIdx=(s.page-1)*perPage;
         const pageItems=filtered.slice(startIdx,startIdx+perPage);
 
-        // 画册视图：不再显示剩余库存提示（stockDisplay）
         grid.innerHTML=pageItems.map(p=>{
             const imgSrc=p.image?p.image:SVG;
             const isAgotado=p.stock<=0;
             const isNuevoProd=p.tag.includes('nuevo');
             const isOferta=p.tag.includes('oferta');
+            const juguete=isJuguete(p);
             return `<div class="product-card bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm overflow-hidden relative flex flex-col ${isAgotado?'opacity-75':''}">
                 ${isAgotado
                     ?`<div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center pointer-events-none"><span class="border-4 border-rose-500 text-rose-500 font-black text-xl px-4 py-1 rounded-lg transform -rotate-12 tracking-widest bg-white/90">AGOTADO</span></div>`
@@ -1189,6 +1328,7 @@
                     <img src="${imgSrc}" onerror="this.onerror=null;this.src='${SVG}'" class="w-full h-full object-contain p-2 mix-blend-multiply" loading="lazy" alt="${sanitize(p.name)}">
                     ${isNuevoProd?'<span class="absolute top-2 left-2 bg-emerald-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shadow-sm z-10">Nuevo</span>':''}
                     ${isOferta?'<span class="absolute top-2 left-2 bg-rose-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shadow-sm z-10">Oferta</span>':''}
+                    ${juguete?'<span class="discount-badge">−20% / 30% / 40%</span>':''}
                 </div>
                 <div class="p-2 sm:p-3 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-1">
@@ -1204,9 +1344,6 @@
             </div>`;
         }).join('');
 
-        // 表格视图
-        renderProductTable(pageItems);
-
         // 数字分页
         if(pagination){
             pagination.classList.remove('hidden');
@@ -1218,15 +1355,15 @@
             let html=`<div class="flex items-center gap-1.5 flex-wrap justify-center">`;
             html+=`<button onclick="goPage(${s.page-1})" ${s.page<=1?'disabled':''} class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-500 disabled:opacity-40 hover:bg-slate-50 transition"><i class="ph-bold ph-caret-left text-sm"></i></button>`;
             if(startPage>1){
-                html+=`<button onclick="goPage(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition">1</button>`;
-                if(startPage>2)html+=`<span class="px-1 text-slate-400">...</span>`;
+                html+=`<button onclick="goPage(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition">1</button>`;
+                if(startPage>2)html+=`<span class="text-slate-400 px-1">…</span>`;
             }
             for(let i=startPage;i<=endPage;i++){
-                html+=`<button onclick="goPage(${i})" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border text-xs font-bold transition ${i===s.page?'bg-gradient-to-r from-blue-600 to-indigo-600 border-blue-600 text-white shadow-md':'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">${i}</button>`;
+                html+=`<button onclick="goPage(${i})" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border ${i===s.page?'bg-blue-600 border-blue-600 text-white':'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'} text-xs font-bold transition">${i}</button>`;
             }
             if(endPage<totalPages){
-                if(endPage<totalPages-1)html+=`<span class="px-1 text-slate-400">...</span>`;
-                html+=`<button onclick="goPage(${totalPages})" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition">${totalPages}</button>`;
+                if(endPage<totalPages-1)html+=`<span class="text-slate-400 px-1">…</span>`;
+                html+=`<button onclick="goPage(${totalPages})" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition">${totalPages}</button>`;
             }
             html+=`<button onclick="goPage(${s.page+1})" ${s.page>=totalPages?'disabled':''} class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-slate-200 bg-white text-slate-500 disabled:opacity-40 hover:bg-slate-50 transition"><i class="ph-bold ph-caret-right text-sm"></i></button>`;
             html+=`</div>`;
@@ -1234,354 +1371,196 @@
         }
     }
 
-    // 表格视图：2列/手机1列，含图片，不显示库存
-    function renderProductTable(pageItems){
-        const tbody=document.getElementById('p-table-body');
-        if(!tbody)return;
-        if(!pageItems||pageItems.length===0){
-            tbody.innerHTML=`<div class="col-span-full py-8 text-center text-slate-400">Sin resultados</div>`;
-            return;
-        }
-        tbody.innerHTML=pageItems.map(p=>{
-            const imgSrc=p.image?p.image:SVG;
-            const isAgotado=p.stock<=0;
-            return `<div class="table-card" onclick="openM('${p.id}')">
-                <div class="tc-img"><img src="${imgSrc}" onerror="this.onerror=null;this.src='${SVG}'" alt="${sanitize(p.name)}"></div>
-                <div class="tc-body">
-                    <div><span class="tc-code">${sanitize(p.id)}</span><div class="tc-name">${sanitize(p.name)}</div>${p.brand?`<div class="tc-brand">${sanitize(p.brand)}</div>`:''}</div>
-                    <div class="tc-prices">
-                        <div class="tc-price"><div class="tc-price-lbl">Detal</div><div class="tc-price-val">${formatCurrency(p.pd,s.cur)}</div></div>
-                        <div class="tc-price mayor"><div class="tc-price-lbl">Mayor</div><div class="tc-price-val">${formatCurrency(p.pm,s.cur)}</div></div>
-                    </div>
-                </div>
-                ${isAgotado
-                    ?`<span class="text-[9px] font-black text-rose-500 px-2 py-1 bg-rose-50 rounded-md">AGOTADO</span>`
-                    :`<button class="tc-add" onclick="event.stopPropagation();openM('${p.id}')"><i class="ph-bold ph-plus"></i></button>`
-                }
-            </div>`;
-        }).join('');
-    }
+    function renderProductTable(){/* 表格视图已取消 */}
 
-    function goPage(p){
-        const perPage=getPerPage();
-        let filtered=s.p.filter(p=>{
-            let match=true;
-            if(s.sr){
-                const search=normalize(s.sr);
-                match=normalize(p.id).includes(search)||normalize(p.name).includes(search)||normalize(p.brand).includes(search);
-            }else{
-                if(s.l1!=='Todo')match=p.l1===s.l1;
-                if(match&&s.l2)match=p.l2===s.l2;
-                if(match&&s.l3)match=p.l3===s.l3;
-            }
-            if(match&&s.tg==='oferta')match=p.tag.includes('oferta');
-            if(match&&s.tg==='nuevo')match=p.tag.includes('nuevo');
-            if(match&&s.br)match=p.brand===s.br;
-            return match;
-        });
-        if(s.priceSort==='asc')filtered.sort((a,b)=>a.pd-b.pd);
-        else if(s.priceSort==='desc')filtered.sort((a,b)=>b.pd-a.pd);
-        const totalPages=Math.ceil(filtered.length/perPage);
-        if(p<1)p=1;
-        if(p>totalPages)p=totalPages;
-        s.page=p;
-        renderProductGrid();
-        window.scrollTo({top:0,behavior:'smooth'});
-    }
+    function goPage(page){s.page=page;renderProductGrid();window.scrollTo({top:0,behavior:'smooth'});}
+    function clrF(){s.l1='Todo';s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;s.priceSort='';const input=$('s-input');if(input)input.value='';const clear=$('s-clear');if(clear)clear.classList.remove('visible');const qOferta=$('qt-oferta'),qNuevo=$('qt-nuevo');if(qOferta)qOferta.classList.remove('act');if(qNuevo)qNuevo.classList.remove('act');renderProductGrid();}
+    function setL1(cat){s.l1=cat;s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;closeMenu();if(s.v!=='catalog')setView('catalog');renderProductGrid();}
+    function setL2(l2){s.l2=l2;s.page=1;renderProductGrid();}
+    function setL3(l3){s.l3=l3;s.page=1;renderProductGrid();}
+    function setB(brand){s.br=brand;s.page=1;renderProductGrid();}
+    function setT(tag){s.tg=s.tg===tag?'':tag;const qOferta=$('qt-oferta'),qNuevo=$('qt-nuevo');if(qOferta)qOferta.classList.toggle('act',s.tg==='oferta');if(qNuevo)qNuevo.classList.toggle('act',s.tg==='nuevo');s.page=1;renderProductGrid();}
+    function quickTag(tag){setT(tag);}
+    function filterCategory(cat){const key=normalize(cat);s.l1='Todo';s.l2='';s.l3='';s.sr='';s.tg='';s.br='';const match=s.p.find(p=>normalize(p.l1).includes(key)||normalize(p.l2).includes(key)||normalize(p.l3).includes(key));if(match){s.l1=match.l1;s.l2=match.l2;s.l3=match.l3;}else{s.l1=cat;}s.page=1;if(s.v!=='catalog')setView('catalog');renderProductGrid();}
 
-    // ============ 视图切换 ============
+    function debouncedSearch(value){
+        clearTimeout(window._searchTimeout);
+        window._searchTimeout=setTimeout(()=>{
+            s.sr=value;s.page=1;
+            const clear=$('s-clear');
+            if(clear)clear.classList.toggle('visible',!!value);
+            renderProductGrid();
+        },250);
+    }
+    function clrSearch(){const input=$('s-input');if(input){input.value='';}s.sr='';s.page=1;const clear=$('s-clear');if(clear)clear.classList.remove('visible');renderProductGrid();}
+
     function setView(view){
         s.v=view;
-        const vHome=document.getElementById('v-home');
-        const vHomeBot=document.getElementById('v-home-bot');
-        const vCat=document.getElementById('v-cat');
-        const searchBar=document.getElementById('catalogSearchBar');
-        const brandTicker=document.getElementById('brandTickerWrap');
-        const tasaBar=document.getElementById('tasaBar');
+        const home=$('v-home'),homeBot=$('v-home-bot'),cat=$('v-cat'),searchBar=$('catalogSearchBar'),header=$('mainHeader'),ctrls=$('h-ctrls'),santa=$('santaFloat');
         if(view==='home'){
-            if(vHome)vHome.classList.remove('hidden');
-            if(vHomeBot)vHomeBot.classList.remove('hidden');
-            if(vCat)vCat.classList.add('hidden');
+            if(home)home.classList.remove('hidden');
+            if(homeBot)homeBot.classList.remove('hidden');
+            if(cat)cat.classList.add('hidden');
             if(searchBar)searchBar.classList.add('hidden');
-            if(brandTicker)brandTicker.style.display='none';
-            if(tasaBar)tasaBar.style.display='none';
+            if(ctrls)ctrls.classList.remove('hidden');
+            if(santa)santa.style.display='flex';
+            window.scrollTo({top:0,behavior:'smooth'});
         }else{
-            if(vHome)vHome.classList.add('hidden');
-            if(vHomeBot)vHomeBot.classList.add('hidden');
-            if(vCat)vCat.classList.remove('hidden');
+            if(home)home.classList.add('hidden');
+            if(homeBot)homeBot.classList.add('hidden');
+            if(cat)cat.classList.remove('hidden');
             if(searchBar)searchBar.classList.remove('hidden');
-            if(brandTicker)brandTicker.style.display='flex';
-            if(tasaBar)tasaBar.style.display='';
+            if(ctrls)ctrls.classList.remove('hidden');
+            if(santa)santa.style.display='flex';
             renderCatalog();
         }
-        window.scrollTo({top:0,behavior:'smooth'});
     }
-
     function goToCatalog(){setView('catalog');}
 
-    function filterCategory(cat){
-        s.l1=cat;s.l2='';s.l3='';s.sr='';s.tg='';s.br='';
-        s.page=1;
-        setView('catalog');
-        renderCatalog();
-    }
-
-    function setL1(cat){
-        s.l1=cat;s.l2='';s.l3='';s.sr='';s.tg='';s.br='';
-        s.page=1;
-        if(s.v!=='catalog')setView('catalog');
-        renderCatalog();
-    }
-    function setL2(l2){s.l2=l2;s.l3='';s.page=1;renderCatalog();}
-    function setL3(l3){s.l3=l3;s.page=1;renderCatalog();}
-    function setB(brand){s.br=brand;s.page=1;if(s.v!=='catalog')setView('catalog');renderCatalog();}
-    function setT(tag){s.tg=tag;s.page=1;if(s.v!=='catalog')setView('catalog');renderCatalog();}
-
-    function quickTag(tag){
-        s.tg=s.tg===tag?'':tag;
-        s.page=1;
-        const qOferta=document.getElementById('qt-oferta');
-        const qNuevo=document.getElementById('qt-nuevo');
-        if(qOferta)qOferta.classList.toggle('act',s.tg==='oferta');
-        if(qNuevo)qNuevo.classList.toggle('act',s.tg==='nuevo');
-        renderProductGrid();
-    }
-
-    let searchTimeout=null;
-    function debouncedSearch(val){
-        clearTimeout(searchTimeout);
-        searchTimeout=setTimeout(()=>{
-            s.sr=val;s.page=1;
-            const clearBtn=document.getElementById('s-clear');
-            if(clearBtn)clearBtn.classList.toggle('visible',!!val);
-            renderProductGrid();
-        },300);
-    }
-    function clrSearch(){
-        s.sr='';s.page=1;
-        const input=document.getElementById('s-input');
-        if(input)input.value='';
-        const clearBtn=document.getElementById('s-clear');
-        if(clearBtn)clearBtn.classList.remove('visible');
-        renderProductGrid();
-    }
-    function clrF(){
-        s.l1='Todo';s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;
-        const input=document.getElementById('s-input');
-        if(input)input.value='';
-        const clearBtn=document.getElementById('s-clear');
-        if(clearBtn)clearBtn.classList.remove('visible');
-        const qOferta=document.getElementById('qt-oferta');
-        const qNuevo=document.getElementById('qt-nuevo');
-        if(qOferta)qOferta.classList.remove('act');
-        if(qNuevo)qNuevo.classList.remove('act');
-        renderProductGrid();
-    }
-
-    // ============ 弹窗 ============
+    // ============ MODAL ============
     function openM(id){
-        const p=s.p.find(x=>x.id===id);
-        if(!p)return;
+        const p=s.p.find(x=>x.id===id);if(!p)return;
         s.mod=id;
-        const modal=document.getElementById('modal');
-        const img=document.getElementById('m-img');
-        const cod=document.getElementById('m-cod');
-        const br=document.getElementById('m-br');
-        const tit=document.getElementById('m-tit');
-        const infoB=document.getElementById('m-info-b');
-        const info=document.getElementById('m-info');
-        
-        if(img)img.src=p.image?p.image:SVG;
-        if(cod)cod.textContent=p.id;
-        if(br){
-            if(p.brand){
-                br.classList.remove('hidden');
-                br.textContent=p.brand;
-                br.className='text-[10px] font-black italic tracking-tighter px-2.5 py-1 rounded shadow-sm '+getBrandColor(p.brand);
-            }else{br.classList.add('hidden');}
-        }
-        if(tit)tit.textContent=p.name;
-        if(p.info){infoB.classList.remove('hidden');info.textContent=p.info;}else{infoB.classList.add('hidden');}
-        
-        const isAgotado = p.stock <= 0;
-        const lowStock = document.getElementById('m-low-stock');
-        const priceGrid = document.getElementById('m-price-grid');
-        const qtyController = document.getElementById('m-qty-controller');
-        const disclaimer = document.getElementById('m-disclaimer');
-        const currencyGroup = document.getElementById('m-currency-group');
-        const catTag = document.getElementById('m-category-tag');
-        const agotadoLayer = document.getElementById('m-agotado-layer');
-        const qtyInput = document.getElementById('m-qty');
+        const modal=$('modal');
+        if(!modal)return;
+        modal.classList.remove('hidden');
+        requestAnimationFrame(()=>{
+            modal.classList.remove('opacity-0');
+            modal.querySelector('div').classList.remove('translate-y-full','sm:translate-y-10');
+        });
+        document.body.style.overflow='hidden';
 
-        if (isAgotado) {
-            if (priceGrid) priceGrid.style.display = 'none';
-            if (qtyController) qtyController.style.display = 'none';
-            if (disclaimer) disclaimer.style.display = 'none';
-            if (currencyGroup) currencyGroup.style.display = 'none';
-            if (catTag) catTag.style.display = 'none';
-            if (br) br.style.display = 'none';
-            if (lowStock) lowStock.classList.add('hidden');
-            if (agotadoLayer) agotadoLayer.classList.remove('hidden');
-            if (qtyInput) qtyInput.value = 0;
-        } else {
-            if (priceGrid) priceGrid.style.display = '';
-            if (qtyController) qtyController.style.display = '';
-            if (disclaimer) disclaimer.style.display = '';
-            if (currencyGroup) currencyGroup.style.display = '';
-            if (catTag) catTag.style.display = '';
-            if (br && p.brand) br.style.display = '';
-            if (agotadoLayer) agotadoLayer.classList.add('hidden');
-            
-            if (p.stock < 10) {
-                if (lowStock) {
-                    lowStock.innerHTML = `<span class="low-stock-text"><i class="ph-fill ph-warning"></i>¡Solo quedan ${p.stock} unidades!</span>`;
-                    lowStock.classList.remove('hidden');
-                }
-            } else {
-                if (lowStock) lowStock.classList.add('hidden');
-            }
-            
-            if (qtyInput) qtyInput.value = s.c[id] || 0;
-        }
+        const img=$('m-img');
+        if(img){img.src=p.image?p.image:SVG;img.onerror=function(){this.onerror=null;this.src=SVG;};}
+        const agotadoLayer=$('m-agotado-layer');
+        if(agotadoLayer)agotadoLayer.classList.toggle('hidden',p.stock>0);
 
-        if(catTag && !isAgotado){
+        // 分类标签
+        const catTag=$('m-category-tag');
+        if(catTag){
             let html='';
-            if(p.l1)html+=`<span class="detail-cat-chip l1" onclick="goToLevel1FromModal()"><i class="ph-fill ph-folder"></i>${sanitize(p.l1)}</span>`;
-            if(p.l2)html+=`<span class="detail-cat-chip l2" onclick="goToLevel2()"><i class="ph-fill ph-folder-open"></i>${sanitize(p.l2)}</span>`;
-            if(p.l3)html+=`<span class="detail-cat-chip l3" onclick="goToLevel3()"><i class="ph-fill ph-tag"></i>${sanitize(p.l3)}</span>`;
+            if(p.l1)html+=`<span class="detail-cat-chip l1" onclick="filterCategory('${sanitize(p.l1.replace(/'/g,"\\'"))}');closeM();"><i class="ph-bold ph-squares-four"></i> ${sanitize(p.l1)}</span>`;
+            if(p.l2)html+=`<span class="detail-cat-chip l2" onclick="setL2FromModal('${sanitize(p.l1.replace(/'/g,"\\'"))}','${sanitize(p.l2.replace(/'/g,"\\'"))}');closeM();"><i class="ph-bold ph-tag"></i> ${sanitize(p.l2)}</span>`;
+            if(p.l3)html+=`<span class="detail-cat-chip l3"><i class="ph-bold ph-tag"></i> ${sanitize(p.l3)}</span>`;
             catTag.innerHTML=html;
         }
 
-        if (!isAgotado) {
-            updateModalPrices();
+        const cod=$('m-cod');if(cod)cod.textContent=p.id;
+        const br=$('m-br');
+        if(br){
+            if(p.brand){br.textContent=p.brand;br.className=`text-[10px] font-black italic tracking-tighter px-2.5 py-1 rounded shadow-sm ${getBrandColor(p.brand)}`;}
+            else br.classList.add('hidden');
+        }
+        const tit=$('m-tit');if(tit)tit.textContent=p.name;
+
+        const lowStock=$('m-low-stock');
+        if(lowStock){
+            if(p.stock>0&&p.stock<=10){lowStock.classList.remove('hidden');lowStock.innerHTML=`<div class="low-stock-text"><i class="ph-fill ph-warning"></i> ¡Últimas ${p.stock} unidades!</div>`;}
+            else{lowStock.classList.add('hidden');lowStock.innerHTML='';}
         }
 
-        if(modal){
-            modal.classList.remove('hidden');
-            setTimeout(()=>{modal.classList.remove('opacity-0');modal.querySelector('div').classList.remove('translate-y-full','sm:translate-y-10');},10);
-            document.body.style.overflow='hidden';
-        }
+        const infoB=$('m-info-b'),info=$('m-info');
+        if(p.info&&p.info.trim()){if(infoB)infoB.classList.remove('hidden');if(info)info.textContent=p.info;}
+        else{if(infoB)infoB.classList.add('hidden');}
+
+        const qtyInput=$('m-qty');if(qtyInput)qtyInput.value=s.c[id]||0;
+
+        updateModalPrices();
     }
 
-    function goToLevel1FromModal(){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        closeM();
-        setTimeout(()=>{s.l1=p.l1||'Todo';s.l2='';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;setView('catalog');setTimeout(()=>{renderCatalog();window.scrollTo({top:0,behavior:'smooth'});},50);},300);
-    }
-    function goToLevel2(){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        closeM();
-        setTimeout(()=>{s.l1=p.l1||'Todo';s.l2=p.l2||'';s.l3='';s.sr='';s.tg='';s.br='';s.page=1;setView('catalog');setTimeout(()=>{renderCatalog();window.scrollTo({top:0,behavior:'smooth'});},50);},300);
-    }
-    function goToLevel3(){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        closeM();
-        setTimeout(()=>{s.l1=p.l1||'Todo';s.l2=p.l2||'';s.l3=p.l3||'';s.sr='';s.tg='';s.br='';s.page=1;setView('catalog');setTimeout(()=>{renderCatalog();window.scrollTo({top:0,behavior:'smooth'});},50);},300);
+    function setL2FromModal(l1,l2){s.l1=l1;s.l2=l2;s.l3='';s.sr='';s.tg='';s.br='';s.page=1;if(s.v!=='catalog')setView('catalog');renderProductGrid();}
+
+    function updateModalPrices(){
+        const p=s.p.find(x=>x.id===s.mod);if(!p)return;
+        const grid=$('m-price-grid');if(!grid)return;
+        const cur=s.modalCur;
+        const fmt=(usd)=>formatCurrency(usd,cur);
+        const juguete=isJuguete(p);
+        const qty=parseInt(($('m-qty')?.value)||0)||0;
+        let html='';
+        if(juguete){
+            const d20=round2(p.pd*0.8);
+            const d30=round2(p.pd*0.7);
+            const d40=round2(p.pd*0.6);
+            html+=`<div class="detail-price-card juego"><div class="info-side"><span class="title-side">🎁 Juguete · 1 unidad</span><span class="desc-side">20% de descuento</span></div><span class="price-side">${fmt(d20)}</span></div>`;
+            html+=`<div class="detail-price-card juego"><div class="info-side"><span class="title-side">🎁 Juguete · 3 o más</span><span class="desc-side">30% de descuento</span></div><span class="price-side">${fmt(d30)}</span></div>`;
+            html+=`<div class="detail-price-card juego"><div class="info-side"><span class="title-side">🎁 Juguete · 6 o más</span><span class="desc-side">40% de descuento</span></div><span class="price-side">${fmt(d40)}</span></div>`;
+            if(qty>0){
+                const unit=getUnitPrice(p,qty);
+                html+=`<div class="detail-price-card mayor"><div class="info-side"><span class="title-side">Tu precio (${qty} u.)</span><span class="desc-side">Descuento aplicado: ${Math.round(getJugueteDiscount(qty)*100)}%</span></div><span class="price-side">${fmt(unit)}</span></div>`;
+            }
+        }else{
+            html+=`<div class="detail-price-card detal"><div class="info-side"><span class="title-side">Precio Detal</span><span class="desc-side">1 a 5 unidades</span></div><span class="price-side">${fmt(p.pd)}</span></div>`;
+            html+=`<div class="detail-price-card mayor"><div class="info-side"><span class="title-side">Precio Mayor</span><span class="desc-side">6 o más unidades</span></div><span class="price-side">${fmt(p.pm)}</span></div>`;
+            if(p.pv&&p.pv>0)html+=`<div class="detail-price-card vip"><div class="info-side"><span class="title-side">Precio VIP</span><span class="desc-side">Compra mayorista $500+</span></div><span class="price-side">${fmt(p.pv)}</span></div>`;
+        }
+        grid.innerHTML=html;
+
+        const usdValue=$('usdPriceValue');
+        if(usdValue)usdValue.textContent=p.usdPrice?p.usdPrice.toFixed(2):p.pd.toFixed(2);
     }
 
     function closeM(){
-        const modal=document.getElementById('modal');
-        if(!modal)return;
+        const modal=$('modal');if(!modal)return;
         modal.classList.add('opacity-0');
         modal.querySelector('div').classList.add('translate-y-full','sm:translate-y-10');
-        setTimeout(()=>{modal.classList.add('hidden');document.body.style.overflow='';s.mod=null;},300);
+        setTimeout(()=>modal.classList.add('hidden'),300);
+        document.body.style.overflow='';
+        s.mod=null;
     }
-
-    function updateModalPrices(){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        const grid=document.getElementById('m-price-grid');
-        if(!grid)return;
-        const cur=s.modalCur;
-        const fmt=(val)=>formatCurrency(val,cur);
-        grid.innerHTML=`
-            <div class="detail-price-card detal"><div class="info-side"><span class="title-side">Detal</span><span class="desc-side">Precio unitario</span></div><span class="price-side">${fmt(p.pd)}</span></div>
-            <div class="detail-price-card mayor"><div class="info-side"><span class="title-side">Mayor</span><span class="desc-side">Desde 6 unidades</span></div><span class="price-side">${fmt(p.pm)}</span></div>
-            <div class="detail-price-card vip"><div class="info-side"><span class="title-side">VIP</span><span class="desc-side">Compra &gt; $500</span></div><span class="price-side">${fmt(p.pv)}</span></div>
-        `;
-    }
-
-    // ============ 购物车 ============
-    function addToCart(id){
-        const p=s.p.find(x=>x.id===id);
-        if(!p)return;
-        if(p.stock<=0){toast('Producto agotado',true);return;}
-        const current=s.c[id]||0;
-        if(current>=p.stock){toast('No hay más stock disponible',true);return;}
-        s.c[id]=current+1;
-        updateCartUI();
-        toast('✅ Agregado al pedido');
-    }
-
     function updMQ(delta){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        const input=document.getElementById('m-qty');
+        const input=$('m-qty');if(!input||!s.mod)return;
         let val=parseInt(input.value)||0;
-        val+=delta;
-        if(val<0)val=0;
-        if(val>p.stock)val=p.stock;
+        val=Math.max(0,val+delta);
         input.value=val;
-        if(val===0)delete s.c[s.mod];else s.c[s.mod]=val;
+        if(val>0)s.c[s.mod]=val;else delete s.c[s.mod];
+        updateModalPrices();
         updateCartUI();
     }
     function manMQ(val){
-        if(!s.mod)return;
-        const p=s.p.find(x=>x.id===s.mod);
-        if(!p)return;
-        let v=parseInt(val)||0;
-        if(v<0)v=0;
-        if(v>p.stock)v=p.stock;
-        document.getElementById('m-qty').value=v;
-        if(v===0)delete s.c[s.mod];else s.c[s.mod]=v;
+        const input=$('m-qty');if(!input||!s.mod)return;
+        let v=sanitizeNumber(val);
+        input.value=v;
+        if(v>0)s.c[s.mod]=v;else delete s.c[s.mod];
+        updateModalPrices();
         updateCartUI();
     }
 
+    // ============ CART ============
     function updateCartUI(){
-        const items=document.getElementById('c-items');
-        const badge=document.getElementById('c-badge');
-        const totEl=document.getElementById('c-tot');
-        const totUsdEl=document.getElementById('c-tot-usd');
-        const refEl=document.getElementById('c-ref');
-        const vTr=document.getElementById('v-tr');
-        const vTxt=document.getElementById('v-txt');
-        const vBar=document.getElementById('v-bar');
+        const items=s.c;
+        const keys=Object.keys(items);
+        const badge=$('c-badge');
+        const totalQty=keys.reduce((sum,k)=>sum+items[k],0);
+        if(badge)badge.textContent=totalQty;
 
-        const entries=Object.entries(s.c).filter(([id,qty])=>qty>0);
-        let total=0,totalUsd=0,count=0;
-
-        if(items){
-            if(entries.length===0){
-                items.innerHTML=`<div class="text-center py-10 text-slate-400"><i class="ph-bold ph-shopping-cart text-5xl mb-3"></i><p class="font-bold text-sm">Tu pedido está vacío</p></div>`;
+        const container=$('c-items');
+        if(container){
+            if(keys.length===0){
+                container.innerHTML=`<div class="py-16 text-center"><i class="ph-bold ph-shopping-cart text-5xl text-slate-200 mb-3"></i><p class="text-slate-400 font-bold f-int">Tu pedido está vacío</p></div>`;
             }else{
-                items.innerHTML=entries.map(([id,qty])=>{
-                    const p=s.p.find(x=>x.id===id);
-                    if(!p)return '';
-                    const unitPrice=qty>=6?p.pm:p.pd;
-                    total+=qty*unitPrice;
-                    totalUsd+=qty*(p.usdPrice||p.pd);
-                    count+=qty;
-                    const imgSrc=p.image?p.image:SVG;
-                    return `<div class="bg-white rounded-xl border border-slate-200 p-2.5 flex gap-2.5 items-center shadow-sm">
-                        <img src="${imgSrc}" onerror="this.onerror=null;this.src='${SVG}'" class="w-12 h-12 object-contain rounded-lg bg-slate-50 p-1 shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <p class="text-[11px] font-bold text-slate-800 line-clamp-2 leading-tight cart-item-name">${sanitize(p.name)}</p>
-                            <p class="text-[10px] text-slate-500 f-price mt-1">${formatCurrency(unitPrice,s.cur)} × ${qty}</p>
+                container.innerHTML=keys.map(id=>{
+                    const p=s.p.find(x=>x.id===id);if(!p)return '';
+                    const qty=items[id];
+                    const unit=getUnitPrice(p,qty);
+                    const lineTotal=unit*qty;
+                    const juguete=isJuguete(p);
+                    return `<div class="bg-white border border-slate-200 rounded-xl p-3 flex gap-3 items-center shadow-sm">
+                        <div class="w-16 h-16 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                            <img src="${p.image?p.image:SVG}" onerror="this.onerror=null;this.src='${SVG}'" class="w-full h-full object-contain p-1 mix-blend-multiply">
                         </div>
-                        <div class="flex flex-col items-end gap-1">
-                            <span class="text-[11px] font-black text-blue-600 f-num">${formatCurrency(unitPrice*qty,s.cur)}</span>
-                            <div class="flex items-center gap-1 bg-slate-50 rounded-lg border border-slate-200 p-0.5">
-                                <button onclick="changeCartQty('${id}',-1)" class="w-5 h-5 flex items-center justify-center text-slate-500 hover:text-rose-500 rounded"><i class="ph-bold ph-minus text-[10px]"></i></button>
-                                <span class="text-[10px] font-bold w-4 text-center f-num">${qty}</span>
-                                <button onclick="changeCartQty('${id}',1)" class="w-5 h-5 flex items-center justify-center text-slate-500 hover:text-blue-500 rounded"><i class="ph-bold ph-plus text-[10px]"></i></button>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-bold text-slate-400 code-pill">${sanitize(p.id)}</p>
+                            <p class="text-xs font-semibold text-slate-800 line-clamp-2 cart-item-name">${sanitize(p.name)}</p>
+                            <p class="text-xs font-bold text-blue-600 f-num mt-1">${formatCurrency(unit,s.cur)} <span class="text-slate-400 font-normal">× ${qty}</span></p>
+                            ${juguete?`<p class="text-[9px] font-bold text-amber-600 mt-0.5">🎁 −${Math.round(getJugueteDiscount(qty)*100)}% juguete</p>`:''}
+                        </div>
+                        <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                            <span class="text-sm font-black text-slate-900 f-num">${formatCurrency(lineTotal,s.cur)}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="changeCartQty('${p.id}',-1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-xs"><i class="ph-bold ph-minus"></i></button>
+                                <span class="text-xs font-bold w-6 text-center f-num">${qty}</span>
+                                <button onclick="changeCartQty('${p.id}',1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-xs"><i class="ph-bold ph-plus"></i></button>
                             </div>
                         </div>
                     </div>`;
@@ -1589,136 +1568,158 @@
             }
         }
 
-        if(badge)badge.textContent=count;
-        if(totEl)totEl.textContent=formatCurrency(total,s.cur);
-        if(totUsdEl)totUsdEl.textContent=`$${totalUsd.toFixed(2)}`;
-        if(refEl)refEl.textContent=`${count} item${count!==1?'s':''}`;
-
-        if(vTr){
-            const meta=500;
-            const pct=Math.min(100,(totalUsd/meta)*100);
-            if(vBar)vBar.style.width=pct+'%';
-            if(vTxt)vTxt.textContent=`$${totalUsd.toFixed(2)} / $${meta}`;
-            if(totalUsd>=meta){vTr.classList.remove('hidden');}else{vTr.classList.add('hidden');}
+        let totalUSD=0;
+        for(const [id,qty] of Object.entries(items)){
+            const p=s.p.find(x=>x.id===id);
+            if(p)totalUSD+=qty*getUnitPrice(p,qty);
         }
+        const cTot=$('c-tot'),cTotUsd=$('c-tot-usd'),cRef=$('c-ref');
+        if(cTot)cTot.textContent=formatCurrency(totalUSD,s.cur);
+        if(cTotUsd)cTotUsd.textContent=s.cur==='USD'?`Bs ${formatVES(totalUSD*getTasa())}`:`$${totalUSD.toFixed(2)}`;
+        if(cRef)cRef.textContent=`Tasa: ${getTasa().toFixed(2)}`;
+
+        const vTr=$('v-tr'),vTxt=$('v-txt'),vBar=$('v-bar');
+        if(totalUSD>0){
+            if(vTr)vTr.classList.remove('hidden');
+            const pct=Math.min(100,(totalUSD/500)*100);
+            if(vBar)vBar.style.width=pct+'%';
+            if(vTxt)vTxt.textContent=`$${totalUSD.toFixed(2)} / $500`;
+        }else{if(vTr)vTr.classList.add('hidden');}
     }
 
     function changeCartQty(id,delta){
-        const p=s.p.find(x=>x.id===id);
-        if(!p)return;
-        let qty=(s.c[id]||0)+delta;
-        if(qty<=0)delete s.c[id];
-        else if(qty>p.stock)qty=p.stock,s.c[id]=qty;
-        else s.c[id]=qty;
+        let val=(s.c[id]||0)+delta;
+        if(val<=0)delete s.c[id];else s.c[id]=val;
+        const modalQty=$('m-qty');
+        if(s.mod===id&&modalQty)modalQty.value=s.c[id]||0;
         updateCartUI();
+        if(s.mod===id)updateModalPrices();
     }
 
     function toggCart(){
-        const drawer=document.getElementById('drawer');
-        const overlay=document.getElementById('overlay');
+        const drawer=$('drawer'),overlay=$('overlay');
         if(!drawer||!overlay)return;
         const isOpen=!drawer.classList.contains('translate-x-full');
-        if(isOpen){drawer.classList.add('translate-x-full');overlay.classList.add('hidden');overlay.classList.remove('opacity-100');}
-        else{drawer.classList.remove('translate-x-full');overlay.classList.remove('hidden');setTimeout(()=>overlay.classList.add('opacity-100'),10);updateCartUI();}
+        if(isOpen){
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0');
+        }else{
+            drawer.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(()=>overlay.classList.add('opacity-100'));
+        }
+    }
+    function clrC(){s.c={};updateCartUI();toast('Pedido vaciado');}
+
+    function setDel(del){
+        s.del=del;
+        ['nacional','delivery','pickup'].forEach(d=>{
+            const btn=$('d-'+d);
+            if(btn)btn.classList.toggle('border-blue-500',d===del);
+            if(btn)btn.classList.toggle('bg-blue-50',d===del);
+            if(btn)btn.classList.toggle('text-blue-700',d===del);
+        });
+    }
+    function setPay(pay){
+        s.pay=pay;
+        const map={'pago_movil_bs':'p-pm','transferencia_bs':'p-tr','efectivo_bs':'p-ebs','efectivo_usd':'p-eusd','binance_usdt':'p-bin'};
+        Object.values(map).forEach(id=>{
+            const btn=$(id);
+            if(btn)btn.classList.remove('bg-blue-50','border-blue-500','text-blue-700');
+        });
+        const active=$(map[pay]);
+        if(active)active.classList.add('bg-blue-50','border-blue-500','text-blue-700');
     }
 
+    function sendWA(){
+        const keys=Object.keys(s.c);
+        if(keys.length===0){toast('Agrega productos al pedido primero',true);return;}
+        let totalUSD=0;
+        let lines=[];
+        for(const id of keys){
+            const p=s.p.find(x=>x.id===id);if(!p)continue;
+            const qty=s.c[id];
+            const unit=getUnitPrice(p,qty);
+            const lineTotal=unit*qty;
+            totalUSD+=lineTotal;
+            lines.push(`• ${p.id} - ${p.name} | ${qty} x ${formatCurrency(unit,s.cur)} = ${formatCurrency(lineTotal,s.cur)}`);
+        }
+        const delMap={nacional:'Envío Nacional (MRW/Zoom)',delivery:'Delivery',pickup:'PickUp en tienda'};
+        const payMap={'pago_movil_bs':'Pago Móvil Bs','transferencia_bs':'Transferencia Bs','efectivo_bs':'Efectivo Bs','efectivo_usd':'Efectivo USD','binance_usdt':'Binance USDT'};
+        let msg=`*NUEVO PEDIDO - Electroluz PV*\n\n`;
+        msg+=lines.join('\n');
+        msg+=`\n\n*Total:* ${formatCurrency(totalUSD,s.cur)}`;
+        if(s.cur==='USD')msg+=` (Bs ${formatVES(totalUSD*getTasa())})`;
+        msg+=`\n*Entrega:* ${delMap[s.del]||s.del}`;
+        msg+=`\n*Pago:* ${payMap[s.pay]||s.pay}`;
+        msg+=`\n*Tasa BCV:* ${getTasa().toFixed(2)}`;
+        const url=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+        window.open(url,'_blank');
+    }
+
+    // ============ MENU ============
+    function openMenu(){
+        const overlay=$('menuOverlay'),drawer=$('menuDrawer');
+        if(overlay)overlay.classList.add('open');
+        if(drawer)drawer.classList.add('open');
+        renderMenuCategories();
+        renderMenuBrands();
+    }
+    function closeMenu(){
+        const overlay=$('menuOverlay'),drawer=$('menuDrawer'),subs=$('menuSubsPanel');
+        if(overlay)overlay.classList.remove('open');
+        if(drawer)drawer.classList.remove('open');
+        if(subs)subs.classList.remove('show');
+    }
+
+    // ============ 圣诞飘雪 ============
+    function initSnow(){
+        const container=$('santaSnow');if(!container)return;
+        const flakes=20;
+        let html='';
+        for(let i=0;i<flakes;i++){
+            const left=Math.random()*100;
+            const delay=Math.random()*8;
+            const dur=6+Math.random()*8;
+            const size=8+Math.random()*10;
+            const char=Math.random()>0.5?'❄':'❅';
+            html+=`<span class="flake" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;font-size:${size}px">${char}</span>`;
+        }
+        container.innerHTML=html;
+    }
+
+    // ============ CURRENCY ============
     function toggleCurrency(){
         s.cur=s.cur==='USD'?'VES':'USD';
-        const usdLbl=document.getElementById('cur-usd-lbl');
-        const vesLbl=document.getElementById('cur-ves-lbl');
-        const slider=document.getElementById('cur-slider');
-        if(s.cur==='VES'){
-            if(usdLbl)usdLbl.classList.add('inactive');
-            if(vesLbl)vesLbl.classList.add('active');
-            if(slider)slider.style.transform='translateX(100%)';
-        }else{
-            if(usdLbl)usdLbl.classList.remove('inactive');
-            if(vesLbl)vesLbl.classList.remove('active');
+        const usdLbl=$('cur-usd-lbl'),vesLbl=$('cur-ves-lbl'),slider=$('cur-slider');
+        if(s.cur==='USD'){
+            if(usdLbl){usdLbl.classList.remove('inactive');usdLbl.style.color='#fff';}
+            if(vesLbl){vesLbl.classList.remove('active');vesLbl.style.color='#64748b';}
             if(slider)slider.style.transform='translateX(0)';
+        }else{
+            if(usdLbl){usdLbl.classList.add('inactive');usdLbl.style.color='#94a3b8';}
+            if(vesLbl){vesLbl.classList.add('active');vesLbl.style.color='#fff';}
+            if(slider)slider.style.transform='translateX(100%)';
         }
         renderProductGrid();
         updateCartUI();
         if(s.mod)updateModalPrices();
     }
 
-    function setDel(type){
-        s.del=type;
-        ['nacional','delivery','pickup'].forEach(t=>{
-            const btn=document.getElementById('d-'+t);
-            if(btn){btn.classList.toggle('border-blue-500',t===type);btn.classList.toggle('bg-blue-50',t===type);btn.classList.toggle('text-blue-600',t===type);}
-        });
-    }
-    function setPay(type){
-        s.pay=type;
-        ['pm','tr','ebs','eusd','bin'].forEach(t=>{
-            const btn=document.getElementById('p-'+t);
-            if(btn){btn.classList.toggle('border-blue-500',t===type);btn.classList.toggle('bg-blue-50',t===type);btn.classList.toggle('text-blue-600',t===type);}
-        });
-    }
-    function clrC(){
-        if(confirm('¿Vaciar el pedido?')){
-            s.c={};
-            updateCartUI();
-            toast('Pedido vaciado');
-        }
-    }
-
-    function sendWA(){
-        const entries=Object.entries(s.c).filter(([id,qty])=>qty>0);
-        if(entries.length===0){toast('Tu pedido está vacío',true);return;}
-        let total=0,totalUsd=0;
-        let lines=[];
-        lines.push('*NUEVO PEDIDO - Electroluz PV*');
-        lines.push('');
-        entries.forEach(([id,qty])=>{
-            const p=s.p.find(x=>x.id===id);
-            if(!p)return;
-            const unitPrice=qty>=6?p.pm:p.pd;
-            total+=qty*unitPrice;
-            totalUsd+=qty*(p.usdPrice||p.pd);
-            lines.push(`• ${p.name}`);
-            lines.push(`  Cod: ${p.id} | Cant: ${qty}`);
-            lines.push(`  Precio: ${formatCurrency(unitPrice,s.cur)} c/u`);
-            lines.push(`  Subtotal: ${formatCurrency(unitPrice*qty,s.cur)}`);
-        });
-        lines.push('');
-        lines.push(`*TOTAL: ${formatCurrency(total,s.cur)}*`);
-        lines.push(`(Ref USD: $${totalUsd.toFixed(2)})`);
-        lines.push('');
-        lines.push(`Método de entrega: ${s.del}`);
-        lines.push(`Forma de pago: ${s.pay}`);
-        const msg=encodeURIComponent(lines.join('\n'));
-        window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${msg}`,'_blank');
-    }
-
-    function openMenu(){
-        const overlay=document.getElementById('menuOverlay');
-        const drawer=document.getElementById('menuDrawer');
-        if(overlay)overlay.classList.add('open');
-        if(drawer)drawer.classList.add('open');
-    }
-    function closeMenu(){
-        const overlay=document.getElementById('menuOverlay');
-        const drawer=document.getElementById('menuDrawer');
-        if(overlay)overlay.classList.remove('open');
-        if(drawer)drawer.classList.remove('open');
-    }
-
-    // ============ 初始化 ============
+    // ============ INIT ============
     window.addEventListener('DOMContentLoaded',()=>{
-        const tasaBar=document.getElementById('tasaBar');
-        const brandTicker=document.getElementById('brandTickerWrap');
-        if(tasaBar)tasaBar.style.display='none';
-        if(brandTicker)brandTicker.style.display='none';
-
         scheduleTasaUpdate();
+        initSnow();
+        const qOferta=$('qt-oferta'),qNuevo=$('qt-nuevo');
+        if(qOferta)qOferta.classList.remove('act');
+        if(qNuevo)qNuevo.classList.remove('act');
+        const hdrCtrls=$('h-ctrls');
+        if(hdrCtrls)hdrCtrls.classList.remove('hidden');
+        setGridCols(5);
         fetchCSV();
-
-        const slider=document.getElementById('cur-slider');
-        if(slider)slider.style.transform='translateX(0)';
-        updateCartUI();
     });
-    window.addEventListener('resize',()=>{ if(s.v==='catalog') renderProductGrid(); });
 </script>
 </body>
 </html>
